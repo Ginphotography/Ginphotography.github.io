@@ -30,6 +30,7 @@
       title: String(p.title || '未命名'),
       date: String(p.date || ''),
       tags: toList(p.tags),
+      categories: toList(p.categories),
       excerpt: String(p.excerpt || ''),
       content: String(p.content || ''),
       source: p.source || ''
@@ -53,6 +54,7 @@
       title: String(meta.title || (h1 ? h1[1].trim() : fallbackName)),
       date: String(meta.date || (dm ? dm[1] : '')),
       tags: meta.tags || meta.tag,
+      categories: meta.categories || meta.category,
       excerpt: String(meta.excerpt || meta.description || (text.length > 80 ? text.slice(0, 80) + '…' : text)),
       content: String(res.html).trim(),
       source: 'post/' + name

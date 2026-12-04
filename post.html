@@ -6,6 +6,7 @@
   <title>文章 · Gin</title>
   <meta name="description" content="Gin 的个人博客文章">
   <meta name="theme-color" content="#f3f2ee">
+  <link rel="icon" href="assets/images/hero-building.jpg">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>
     (function () {
@@ -23,17 +24,31 @@
       <span>GIN</span>
     </a>
     <nav class="nav-bar">
-      <a href="index.html" class="active">文章</a>
+      <a href="index.html" active>文章</a>
       <a href="index.html#collage">精选</a>
+      <a href="archives.html" nav-extra>归档</a>
+      <a href="tags.html" nav-extra>标签</a>
+      <a href="categories.html" nav-extra>分类</a>
       <a href="about.html">关于</a>
       <a href="md.html">Markdown</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" id="nav-more-btn" type="button" aria-expanded="false">更多 <span>▾</span></button>
+        <div class="nav-more-menu" id="nav-more-menu">
+          <a href="links.html">友情链接</a>
+          <a href="guestbook.html">留言板</a>
+          <a href="websites.html">网站收藏</a>
+          <a href="archives.html">归档</a>
+          <a href="tags.html">标签</a>
+          <a href="categories.html">分类</a>
+        </div>
+      </div>
     </nav>
     <div class="header-tools">
       <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
       </button>
-      <button class="icon-btn" type="button" aria-label="搜索文章" onclick="location.href='index.html'">
+      <button class="icon-btn" id="search-jump" type="button" aria-label="搜索文章" title="搜索文章">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </button>
     </div>
@@ -44,7 +59,7 @@
   <footer class="site-footer">
     <div class="narrow footer-inner">
       <span>© <span id="year"></span> GIN · 保持好奇，保持简单</span>
-      <span><a href="index.html">首页</a><span class="footer-dot">·</span><a href="about.html">关于</a></span>
+      <span class="footer-links"><a href="index.html">首页</a><span class="footer-dot">·</span><a href="archives.html">归档</a><span class="footer-dot">·</span><a href="tags.html">标签</a><span class="footer-dot">·</span><a href="categories.html">分类</a><span class="footer-dot">·</span><a href="links.html">友链</a><span class="footer-dot">·</span><a href="guestbook.html">留言</a><span class="footer-dot">·</span><a href="websites.html">网站</a><span class="footer-dot">·</span><a href="about.html">关于</a></span><a href="about.html">关于</a></span>
     </div>
   </footer>
 
@@ -52,6 +67,9 @@
   <script src="assets/js/markdown.js"></script>
   <script src="assets/js/posts.js"></script>
   <script src="assets/js/site-posts.js"></script>
+  <script src="assets/js/vendor/highlight.common.min.js"></script>
+  <script src="assets/js/data.js"></script>
   <script src="assets/js/app.js"></script>
+  <script src="assets/js/enhance.js"></script>
 </body>
 </html>

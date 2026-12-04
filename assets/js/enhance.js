@@ -1,0 +1,352 @@
+/* ============================================================
+   功能增强 —— 搜索弹窗 / 文章目录 / 代码高亮与复制 / 分享 / 站点信息
+   所有组件沿用原站拼贴风视觉，不改变既有布局
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var D = window.SITE_DATA || {};
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function fmt(iso) { return String(iso || '').replace(/-/g, '.'); }
+  function postUrl(p) { return 'post.html?slug=' + encodeURIComponent(p.slug); }
+  function plain(html) {
+    var d = document.createElement('div');
+    d.innerHTML = String(html || '');
+    return d.textContent || '';
+  }
+  function posts() { return window.POSTS || []; }
+
+  /* ---------- 搜索弹窗 ---------- */
+  var searchBuilt = false;
+  var searchIndex = -1;
+  var searchResults = [];
+
+  function buildSearch() {
+    if (searchBuilt) return;
+    searchBuilt = true;
+    var el = document.createElement('div');
+    el.className = 'search-overlay';
+    el.id = 'search-overlay';
+    el.innerHTML =
+      '<div class="search-modal" role="dialog" aria-modal="true" aria-label="搜索文章">' +
+        '<div class="search-modal-head">' +
+          '<span class="eyebrow">Search / 搜索</span>' +
+          '<button class="search-modal-close" id="search-modal-close" type="button" aria-label="关闭">×</button>' +
+        '</div>' +
+        '<div class="search-modal-field">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+          '<input id="search-modal-input" type="search" placeholder="搜索标题、标签或正文…" autocomplete="off">' +
+        '</div>' +
+        '<div class="search-modal-body" id="search-modal-body"></div>' +
+        '<div class="search-modal-foot"><span>↑ ↓ 选择 · Enter 打开</span><span>Esc 关闭</span></div>' +
+      '</div>';
+    document.body.appendChild(el);
+
+    var input = document.getElementById('search-modal-input');
+    var body = document.getElementById('search-modal-body');
+
+    function draw() {
+      var q = input.value.trim().toLowerCase();
+      if (!q) {
+        searchResults = posts().slice(0, 8);
+        body.innerHTML = '<div class="search-tip">输入关键词开始搜索，或浏览最近的文章。</div>' +
+          renderResults();
+        return;
+      }
+      searchResults = posts().filter(function (p) {
+        var hay = (p.title + ' ' + p.excerpt + ' ' + (p.tags || []).join(' ') + ' ' +
+          (p.categories || []).join(' ') + ' ' + plain(p.content)).toLowerCase();
+        return hay.indexOf(q) !== -1;
+      }).slice(0, 12);
+      body.innerHTML = searchResults.length
+        ? '<div class="search-tip">找到 ' + searchResults.length + ' 篇相关内容</div>' + renderResults()
+        : '<div class="search-empty">没有找到符合的文章，换个关键词试试。</div>';
+      searchIndex = -1;
+    }
+
+    function renderResults() {
+      return '<div class="search-results">' + searchResults.map(function (p, i) {
+        return '<a class="search-result' + (i === searchIndex ? ' active' : '') + '" ' +
+          'href="' + postUrl(p) + '" data-i="' + i + '">' +
+          '<span class="search-result-date">' + fmt(p.date) + '</span>' +
+          '<span class="search-result-main"><strong>' + esc(p.title) + '</strong>' +
+          '<span>' + esc(p.excerpt) + '</span></span>' +
+          '<span class="search-result-arrow">↗</span>' +
+        '</a>';
+      }).join('') + '</div>';
+    }
+
+    function move(step) {
+      var items = body.querySelectorAll('.search-result');
+      if (!items.length) return;
+      searchIndex = (searchIndex + step + items.length) % items.length;
+      for (var i = 0; i < items.length; i++) items[i].classList.toggle('active', i === searchIndex);
+      items[searchIndex].scrollIntoView({ block: 'nearest' });
+    }
+
+    input.addEventListener('input', draw);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+      else if (e.key === 'Enter') {
+        var target = searchIndex >= 0 ? searchResults[searchIndex] : searchResults[0];
+        if (target) window.location.href = postUrl(target);
+      }
+    });
+
+    document.getElementById('search-modal-close').addEventListener('click', closeSearch);
+    el.addEventListener('click', function (e) { if (e.target === el) closeSearch(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeSearch();
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        window.openSearch();
+      }
+    });
+
+    draw();
+  }
+
+  function openSearch() {
+    buildSearch();
+    var el = document.getElementById('search-overlay');
+    el.classList.add('open');
+    var input = document.getElementById('search-modal-input');
+    input.value = '';
+    input.dispatchEvent(new Event('input'));
+    setTimeout(function () { input.focus(); }, 40);
+  }
+  function closeSearch() {
+    var el = document.getElementById('search-overlay');
+    if (el) el.classList.remove('open');
+  }
+  window.openSearch = openSearch;
+
+  /* ---------- 更多菜单 ---------- */
+  function initMoreMenu() {
+    var btn = document.getElementById('nav-more-btn');
+    var wrap = btn && btn.closest('.nav-more');
+    if (!btn || !wrap) return;
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = wrap.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', function (e) {
+      if (!wrap.contains(e.target)) {
+        wrap.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  /* ---------- 代码高亮与复制 ---------- */
+  function initCodeBlocks(body) {
+    var pres = body.querySelectorAll('pre.md-pre');
+    for (var i = 0; i < pres.length; i++) {
+      var pre = pres[i];
+      var code = pre.querySelector('code');
+      if (!code) continue;
+      var lang = pre.getAttribute('data-lang');
+      if (lang && !code.className) code.className = 'language-' + lang;
+
+      if (!pre.querySelector('.code-copy')) {
+        var btn = document.createElement('button');
+        btn.className = 'code-copy';
+        btn.type = 'button';
+        btn.textContent = '复制';
+        btn.addEventListener('click', function () {
+          var text = this.parentNode.querySelector('code').textContent;
+          var done = function () {
+            var b = this; b.textContent = '已复制 ✓';
+            setTimeout(function () { b.textContent = '复制'; }, 1800);
+          }.bind(this);
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
+          } else { fallbackCopy(text, done); }
+        });
+        pre.appendChild(btn);
+      }
+    }
+    if (window.hljs) {
+      try {
+        body.querySelectorAll('pre code').forEach(function (block) {
+          if (!block.classList.contains('hljs')) window.hljs.highlightElement(block);
+        });
+      } catch (e) { /* 高亮失败时保留纯文本 */ }
+    }
+  }
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { /* 忽略 */ }
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- 文章目录 ---------- */
+  function initToc(body, host) {
+    var heads = body.querySelectorAll('h2, h3, h4');
+    if (!heads.length) return;
+
+    var fab = document.createElement('button');
+    fab.className = 'toc-fab';
+    fab.type = 'button';
+    fab.title = '文章目录';
+    fab.setAttribute('aria-label', '文章目录');
+    fab.innerHTML = '<span>目录</span>';
+
+    var panel = document.createElement('nav');
+    panel.className = 'toc-panel';
+    panel.setAttribute('aria-label', '文章目录');
+    var list = '<div class="toc-head"><span class="eyebrow">Contents</span>' +
+      '<strong>文章目录</strong></div><div class="toc-list">';
+    for (var i = 0; i < heads.length; i++) {
+      var h = heads[i];
+      var id = h.id || ('toc-' + i);
+      if (!h.id) h.id = id;
+      list += '<a class="toc-link level-' + h.tagName.toLowerCase() + '" href="#' + esc(id) + '">' +
+        esc(h.textContent.trim()) + '</a>';
+    }
+    list += '</div>';
+    panel.innerHTML = list;
+    document.body.appendChild(fab);
+    document.body.appendChild(panel);
+
+    fab.addEventListener('click', function () {
+      panel.classList.toggle('open');
+      fab.classList.toggle('open');
+    });
+    panel.addEventListener('click', function (e) {
+      var a = e.target.closest('a');
+      if (a) {
+        panel.classList.remove('open');
+        fab.classList.remove('open');
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (!panel.contains(e.target) && !fab.contains(e.target)) {
+        panel.classList.remove('open');
+        fab.classList.remove('open');
+      }
+    });
+  }
+
+  /* ---------- 分享 ---------- */
+  function initShare(host, post) {
+    var bottom = host.querySelector('.article-bottom');
+    if (!bottom) return;
+    var url = window.location.href;
+    var title = post.title + ' · ' + (D.site && D.site.author || 'Gin');
+    var share = document.createElement('div');
+    share.className = 'share-bar';
+    share.innerHTML =
+      '<span class="eyebrow">Share / 分享</span>' +
+      '<div class="share-actions">' +
+        '<button class="share-btn" data-share="copy" type="button">复制链接</button>' +
+        '<a class="share-btn" target="_blank" rel="noopener" href="https://service.weibo.com/share/share.php?url=' +
+          encodeURIComponent(url) + '&title=' + encodeURIComponent(title) + '">微博</a>' +
+        '<a class="share-btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=' +
+          encodeURIComponent(url) + '&text=' + encodeURIComponent(title) + '">X</a>' +
+        '<a class="share-btn" href="mailto:?subject=' + encodeURIComponent(title) +
+          '&body=' + encodeURIComponent(url) + '">邮件</a>' +
+      '</div>';
+    bottom.insertBefore(share, bottom.firstChild);
+
+    share.querySelector('[data-share="copy"]').addEventListener('click', function () {
+      var btn = this;
+      var done = function () {
+        btn.textContent = '已复制 ✓';
+        setTimeout(function () { btn.textContent = '复制链接'; }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(function () { fallbackCopy(url, done); });
+      } else { fallbackCopy(url, done); }
+    });
+  }
+
+  /* ---------- 站点信息卡（对应 Butterfly 侧栏） ---------- */
+  function initSiteCards(host) {
+    var all = posts();
+    var tags = {}, cats = {};
+    all.forEach(function (p) {
+      (p.tags || []).forEach(function (t) { tags[t] = (tags[t] || 0) + 1; });
+      (p.categories || []).forEach(function (c) { cats[c] = (cats[c] || 0) + 1; });
+    });
+
+    var html = '<section class="site-cards wide">' +
+      '<div class="site-card-block">' +
+        '<span class="eyebrow">About the site</span>' +
+        '<h3>' + esc(D.site && D.site.title || 'Gin') + '</h3>' +
+        '<p>' + esc(D.site && D.site.description || '') + '</p>' +
+        '<div class="site-card-stats">' +
+          '<div><strong>' + all.length + '</strong><span>文章</span></div>' +
+          '<div><strong>' + Object.keys(tags).length + '</strong><span>标签</span></div>' +
+          '<div><strong>' + Object.keys(cats).length + '</strong><span>分类</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="site-card-block">' +
+        '<span class="eyebrow">Follow me</span>' +
+        '<h3>社交链接</h3>' +
+        '<div class="social-links">' +
+          (D.socials || []).map(function (s) {
+            return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener" title="' + esc(s.name) + '">' +
+              esc(s.name.charAt(0)) + '<span>' + esc(s.name) + '</span></a>';
+          }).join('') +
+        '</div>' +
+      '</div>' +
+      '<div class="site-card-block">' +
+        '<span class="eyebrow">Notice</span>' +
+        '<h3>' + esc(D.notice && D.notice.title || '公告') + '</h3>' +
+        '<p>' + esc(D.notice && D.notice.text || '') + '</p>' +
+        (D.notice && D.notice.qr ? '<img class="notice-qr" src="' + esc(D.notice.qr) + '" alt="公告二维码">' : '') +
+      '</div>' +
+      '<div class="site-card-block">' +
+        '<span class="eyebrow">Recent posts</span>' +
+        '<h3>最新文章</h3>' +
+        '<div class="recent-list">' +
+          all.slice(0, 5).map(function (p) {
+            return '<a href="' + postUrl(p) + '"><strong>' + esc(p.title) + '</strong>' +
+              '<time>' + fmt(p.date) + '</time></a>';
+          }).join('') +
+        '</div>' +
+      '</div>' +
+    '</section>';
+
+    host.insertAdjacentHTML('beforeend', html);
+  }
+
+  /* ---------- 启动 ---------- */
+  function boot() {
+    var host = document.getElementById('article-root');
+    if (host) {
+      var body = host.querySelector('.article-body');
+      if (body) {
+        initCodeBlocks(body);
+        initToc(body, host);
+        var slug = new URLSearchParams(window.location.search).get('slug');
+        var post = posts().find(function (p) { return p.slug === slug; });
+        if (post) {
+          initShare(host, post);
+          initSiteCards(host);
+        }
+      }
+    }
+  }
+
+  /* 导航菜单不依赖文章数据，立即初始化 */
+  initMoreMenu();
+
+  if (window.POSTS_READY) boot();
+  else {
+    document.addEventListener('posts-ready', boot, { once: true });
+    setTimeout(boot, 3000);
+  }
+})();

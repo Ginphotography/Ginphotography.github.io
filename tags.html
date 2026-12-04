@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>标签 · Gin</title>
+  <meta name="description" content="全部标签，按使用频率排列">
+  <meta name="theme-color" content="#f3f2ee">
+  <link rel="icon" href="assets/images/hero-building.jpg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body data-page="tags">
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Gin 首页">
+      <span>GIN</span>
+    </a>
+    <nav class="nav-bar">
+      <a href="index.html">文章</a>
+      <a href="index.html#collage">精选</a>
+      <a href="archives.html" class="nav-extra">归档</a>
+      <a href="tags.html" class="nav-extra">标签</a>
+      <a href="categories.html" class="nav-extra">分类</a>
+      <a href="about.html">关于</a>
+      <a href="md.html">Markdown</a>
+      <div class="nav-more">
+        <button class="nav-more-btn" id="nav-more-btn" type="button" aria-expanded="false">更多 <span>▾</span></button>
+        <div class="nav-more-menu" id="nav-more-menu">
+          <a href="links.html">友情链接</a>
+          <a href="guestbook.html">留言板</a>
+          <a href="websites.html">网站收藏</a>
+          <a href="archives.html">归档</a>
+          <a href="tags.html">标签</a>
+          <a href="categories.html">分类</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41-1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <button class="icon-btn" id="search-jump" type="button" aria-label="搜索文章" title="搜索文章">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-top wide fade-in">
+      <div class="page-head">
+        <div class="page-head-main">
+          <span class="eyebrow">Topics</span>
+          <h1>标签</h1>
+          <p>用标签串起散落的念头。 点击标签，筛选相关内容。</p>
+          <div class="page-stats" id="page-stats">
+            <span><strong id="stat-posts">0</strong> 文章</span>
+            <span><strong id="stat-tags">0</strong> 标签</span>
+            <span><strong id="stat-cats">0</strong> 分类</span>
+          </div>
+        </div>
+        <div class="page-head-side">
+          <div class="binary">010011<br>101101<br>001010<br>110100<br>010111<br>101001</div>
+          <span class="accent accent-blue"></span>
+        </div>
+      </div>
+      <div id="page-root"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer wide">
+    <div class="footer-inner">
+      <span>© <span id="year"></span> GIN · 保持好奇，保持简单</span>
+      <span class="footer-links"><a href="index.html">首页</a><span class="footer-dot">·</span><a href="archives.html">归档</a><span class="footer-dot">·</span><a href="tags.html">标签</a><span class="footer-dot">·</span><a href="categories.html">分类</a><span class="footer-dot">·</span><a href="links.html">友链</a><span class="footer-dot">·</span><a href="guestbook.html">留言</a><span class="footer-dot">·</span><a href="websites.html">网站</a><span class="footer-dot">·</span><a href="about.html">关于</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/js/vendor/marked.min.js"></script>
+  <script src="assets/js/markdown.js"></script>
+  <script src="assets/js/posts.js"></script>
+  <script src="assets/js/site-posts.js"></script>
+  <script src="assets/js/vendor/highlight.common.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/pages.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/enhance.js"></script>
+</body>
+</html>

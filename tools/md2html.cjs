@@ -33,6 +33,7 @@ function fromMd(file) {
     title,
     date,
     tags: list(meta.tags || meta.tag),
+    categories: list(meta.categories || meta.category),
     excerpt,
     content: String(res.html).trim(),
     source: 'post/' + file
@@ -53,6 +54,7 @@ function clean(post) {
     title: post.title,
     date: post.date,
     tags: post.tags || [],
+    categories: post.categories || [],
     excerpt: post.excerpt,
     content: post.content
   };

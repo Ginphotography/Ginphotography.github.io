@@ -28,6 +28,7 @@
   var searchJump = document.getElementById('search-jump');
   if (searchJump) {
     searchJump.addEventListener('click', function () {
+      if (window.openSearch) { window.openSearch(); return; }
       var input = document.getElementById('search-input');
       if (!input) { window.location.href = 'index.html'; return; }
       var target = document.getElementById('posts');
@@ -144,7 +145,8 @@
   var postList = document.getElementById('post-list');
   if (postList) {
     var sorted = posts.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
-    var activeTag = '全部';
+    var tagParam = new URLSearchParams(window.location.search).get('tag');
+    var activeTag = tagParam || '全部';
     var query = '';
 
     var allTags = [];
@@ -183,7 +185,8 @@
     function render() {
       var visible = sorted.filter(function (post) {
         var tagMatch = activeTag === '全部' || post.tags.indexOf(activeTag) !== -1;
-        var haystack = (post.title + ' ' + post.excerpt + ' ' + post.tags.join(' ') + ' ' + plainText(post.content)).toLowerCase();
+        var haystack = (post.title + ' ' + post.excerpt + ' ' + post.tags.join(' ') + ' ' +
+          (post.categories || []).join(' ') + ' ' + plainText(post.content)).toLowerCase();
         return tagMatch && (!query || haystack.indexOf(query) !== -1);
       });
 
