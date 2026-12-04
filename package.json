@@ -1,0 +1,13 @@
+{
+  "name": "gin-website",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Gin 的个人博客 · Markdown 驱动",
+  "scripts": {
+    "md": "node tools/md2html.cjs",
+    "md:watch": "node tools/md2html.cjs --watch",
+    "md:html": "node tools/md2html.cjs --html",
+    "serve": "node tools/server.cjs",
+    "dev": "node tools/server.cjs"
+  }
+}

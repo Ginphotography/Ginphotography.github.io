@@ -4,6 +4,11 @@
 (function () {
   'use strict';
 
+  var booted = false;
+  function boot() {
+    if (booted) return;
+    booted = true;
+
   var posts = window.POSTS || [];
 
   /* ---------- 通用功能 ---------- */
@@ -66,14 +71,18 @@
   /* ---------- 首页：精选拼贴 ---------- */
 
   var featureCard = document.getElementById('feature-card');
-  if (featureCard && posts.length) {
-    var lead = posts[0];
-    featureCard.href = postUrl(lead);
-    featureCard.innerHTML =
-      '<span class="eyebrow">最新文章 / Latest</span>' +
-      '<h2>' + lead.title + '</h2>' +
-      '<p>' + lead.excerpt + '</p>' +
-      '<span class="read-more">阅读全文 →</span>';
+  if (featureCard) {
+    if (posts.length) {
+      var lead = posts[0];
+      featureCard.href = postUrl(lead);
+      featureCard.innerHTML =
+        '<span class="eyebrow">最新文章 / Latest</span>' +
+        '<h2>' + lead.title + '</h2>' +
+        '<p>' + lead.excerpt + '</p>' +
+        '<span class="read-more">阅读全文 →</span>';
+    } else {
+      featureCard.remove();
+    }
   }
 
   var collage = document.getElementById('collage');
@@ -184,7 +193,7 @@
       if (!visible.length) {
         var empty = document.createElement('li');
         empty.className = 'empty-state';
-        empty.textContent = '没有找到相关文章，换个关键词试试。';
+        empty.textContent = posts.length ? '没有找到相关文章，换个关键词试试。' : '还没有文章，稍后再来看看。';
         postList.appendChild(empty);
         return;
       }
@@ -226,9 +235,9 @@
           '<h1 class="article-title">这篇文章走丢了</h1>' +
           '<p style="color:var(--ink-soft)">也许链接已经失效，不如回到首页看看其他文章。</p>' +
         '</div></div></section>';
-      document.title = '文章未找到 · 林野';
+      document.title = '文章未找到 · Gin';
     } else {
-      document.title = post.title + ' · 林野';
+      document.title = post.title + ' · Gin';
       var metaDesc = document.querySelector('meta[name="description"]');
       if (metaDesc) metaDesc.setAttribute('content', post.excerpt);
 
@@ -278,5 +287,18 @@
           '</div>' +
         '</section>';
     }
+  }
+
+  }
+
+  /* 文章相关页面等数据就绪后再渲染；其他页面立即启动，超时兜底避免空白页 */
+  var needsPosts = !!(document.getElementById('article-root') ||
+    document.getElementById('post-list') ||
+    document.getElementById('feature-card') ||
+    document.getElementById('collage'));
+  if (!needsPosts || window.POSTS_READY) boot();
+  else {
+    document.addEventListener('posts-ready', boot, { once: true });
+    setTimeout(boot, 3000);
   }
 })();

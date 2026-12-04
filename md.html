@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markdown 转换台 · Gin</title>
+  <meta name="description" content="把 .md 文件直接变成网页：拖入、粘贴、实时预览、导出独立 HTML。">
+  <meta name="theme-color" content="#f3f2ee">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/markdown.css">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Gin 首页"><span>GIN</span></a>
+    <nav class="nav-bar">
+      <a href="index.html">文章</a>
+      <a href="index.html#collage">精选</a>
+      <a href="about.html">关于</a>
+      <a href="md.html" class="active">Markdown</a>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="wide md-workbench">
+      <div class="md-head">
+        <span class="eyebrow">Markdown → HTML</span>
+        <h1 class="md-title">把 .md 文件变成网页</h1>
+        <p class="md-sub">把文件拖进本页任意位置，或直接粘贴文本。预览与站内文章样式一致，可一键导出独立 HTML。</p>
+      </div>
+
+      <div class="md-panel">
+        <div class="md-pane">
+          <div class="md-pane-head">
+            <span>Markdown</span>
+            <span class="md-actions">
+              <label class="md-btn md-btn-ghost">选择文件<input id="md-file" type="file" accept=".md,.markdown,.txt,text/markdown" hidden></label>
+              <button class="md-btn md-btn-ghost" id="md-sample" type="button">示例</button>
+              <button class="md-btn md-btn-ghost" id="md-clear" type="button">清空</button>
+            </span>
+          </div>
+          <textarea id="md-input" class="md-input" spellcheck="false" placeholder="把 .md 文件拖到页面任意位置，或在此粘贴 Markdown…"></textarea>
+        </div>
+        <div class="md-pane">
+          <div class="md-pane-head">
+            <span>预览</span>
+            <span class="md-actions"><span class="md-stats" id="md-stats">0 字</span></span>
+          </div>
+          <div class="md-preview-wrap">
+            <article class="article-body" id="md-preview"></article>
+          </div>
+        </div>
+      </div>
+
+      <div class="md-toolbar">
+        <button class="md-btn" id="md-download" type="button">下载独立 HTML</button>
+        <button class="md-btn md-btn-ghost" id="md-copyhtml" type="button">复制 HTML 片段</button>
+        <button class="md-btn md-btn-ghost" id="md-copymd" type="button">复制 Markdown</button>
+        <span class="md-msg" id="md-msg"></span>
+      </div>
+      <p class="md-hint">支持 front matter（<code>title / date / tags / excerpt / slug</code>）、代码块、表格、任务列表等常见 GFM 语法。<strong>发布文章：</strong>把 .md 放进 <code>post/</code>，图片放进 <code>image/</code> 并在文中写 <code>![说明](image/文件名)</code>。用 <code>npm run serve</code> 打开站点后刷新页面即可看到新文章，无需手动编译；部署到静态托管前运行一次 <code>npm run md</code> 即可。也可以用 <code>md.html?file=post/xxx.md</code> 预览站内文件。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer wide">
+    <div class="footer-inner">
+      <span>© <span id="year"></span> GIN · 保持好奇，保持简单</span>
+      <span><a href="index.html">首页</a><span class="footer-dot">·</span><a href="about.html">关于</a><span class="footer-dot">·</span><a href="md.html">Markdown</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/js/vendor/marked.min.js"></script>
+  <script src="assets/js/markdown.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var $ = function (id) { return document.getElementById(id); };
+      var input = $('md-input'), preview = $('md-preview'), stats = $('md-stats'), msg = $('md-msg');
+      var fileName = 'untitled', cssCache = null, timer, noteTimer;
+      var SAMPLE = [
+        '---', 'title: 一篇文章的标题', 'date: 2026-12-04', 'tags: [随笔, Markdown]',
+        'excerpt: 这句话会出现在列表与搜索结果里。', '---', '',
+        '# 正文标题', '',
+        '直接在 .md 里写 **Markdown**，右边立刻变成网页。行内代码像 `npm run md` 这样。', '',
+        '## 支持的东西', '',
+        '- 列表、*斜体*、~~删除线~~', '- [链接](https://example.com)', '',
+        '- [x] 已经完成的', '- [ ] 还没做的', '',
+        '> 引用会显示成左侧竖线的样式。', '',
+        '```js', 'console.log("代码块会带语言标签");', '```', '',
+        '| 语法 | 说明 |', '| --- | --- |', '| 表格 | 与正文同宽 |', '| 图片 | 自动 100% 宽 |', '',
+        '---', '', '最后一段。'
+      ].join('\n');
+
+      function notice(t) {
+        msg.textContent = t || '';
+        clearTimeout(noteTimer);
+        noteTimer = setTimeout(function () { msg.textContent = ''; }, 2600);
+      }
+      function render() {
+        var res = MD.render(input.value || '');
+        preview.innerHTML = res.html || '<p class="md-empty">左侧输入 Markdown，这里实时预览。</p>';
+        var len = MD.plain(res.html).replace(/\s/g, '').length;
+        stats.textContent = len + ' 字 · 约 ' + Math.max(1, Math.round(len / 400)) + ' 分钟';
+        return res;
+      }
+      function setSource(text, name) {
+        input.value = text;
+        if (name) fileName = String(name).replace(/\.(md|markdown|txt)$/i, '');
+        render();
+      }
+      function load(file) {
+        if (!file) return;
+        var fr = new FileReader();
+        fr.onload = function () { setSource(String(fr.result), file.name); notice('已载入 ' + file.name); };
+        fr.readAsText(file, 'utf-8');
+      }
+      function standalone() {
+        var res = render();
+        var title = res.meta.title || fileName || '未命名';
+        var css = cssCache || 'body{font-family:Georgia,"Songti SC",serif;line-height:2;max-width:720px;margin:56px auto;padding:0 24px;color:#1b1b19;background:#f3f2ee}';
+        return '<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="UTF-8">\n' +
+          '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
+          '<title>' + MD.escape(title) + '</title>\n<style>\n' + css + '\n</style>\n</head>\n' +
+          '<body class="md-standalone">\n<article class="md-standalone-inner">\n' +
+          '<h1 class="article-title">' + MD.escape(title) + '</h1>\n' +
+          (res.meta.date ? '<div class="article-meta"><span>' + MD.escape(res.meta.date) + '</span></div>\n' : '') +
+          '<div class="article-body">\n' + res.html + '\n</div>\n</article>\n</body>\n</html>\n';
+      }
+      function download(name, text) {
+        var blob = new Blob([text], { type: 'text/html;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+      function copy(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { notice('已复制'); }, function () { notice('复制失败，请手动选择'); });
+        } else { notice('当前环境不支持自动复制'); }
+      }
+
+      input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(render, 120); });
+      $('md-file').addEventListener('change', function (e) {
+        if (e.target.files && e.target.files[0]) load(e.target.files[0]);
+        e.target.value = '';
+      });
+      $('md-sample').addEventListener('click', function () { setSource(SAMPLE, 'sample'); });
+      $('md-clear').addEventListener('click', function () { setSource('', 'untitled'); });
+      $('md-download').addEventListener('click', function () { download((fileName || 'untitled') + '.html', standalone()); notice('已导出 HTML'); });
+      $('md-copyhtml').addEventListener('click', function () { copy(render().html); });
+      $('md-copymd').addEventListener('click', function () { copy(input.value); });
+
+      ['dragenter', 'dragover'].forEach(function (ev) {
+        window.addEventListener(ev, function (e) { e.preventDefault(); document.body.classList.add('md-drag'); });
+      });
+      ['dragleave', 'drop'].forEach(function (ev) {
+        window.addEventListener(ev, function (e) {
+          e.preventDefault();
+          if (ev === 'drop' && e.dataTransfer && e.dataTransfer.files[0]) load(e.dataTransfer.files[0]);
+          document.body.classList.remove('md-drag');
+        });
+      });
+
+      var file = new URLSearchParams(location.search).get('file');
+      if (file) {
+        fetch(file).then(function (r) { return r.text(); })
+          .then(function (t) { setSource(t, file.split('/').pop()); })
+          .catch(function () { render(); notice('无法读取 ' + file + '（需通过 http 服务打开）'); });
+      } else { render(); }
+
+      fetch('assets/css/style.css').then(function (r) { return r.text(); }).then(function (a) {
+        return fetch('assets/css/markdown.css').then(function (r) { return r.text(); })
+          .then(function (b) { cssCache = a + '\n' + b; });
+      }).catch(function () {});
+    })();
+  </script>
+</body>
+</html>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>文章 · 林野</title>
-  <meta name="description" content="林野的个人博客文章">
+  <title>文章 · Gin</title>
+  <meta name="description" content="Gin 的个人博客文章">
   <meta name="theme-color" content="#f3f2ee">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>
@@ -13,20 +13,20 @@
       var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.setAttribute('data-theme', theme);
     })();
-  </script>
+  </script>  <link rel="stylesheet" href="assets/css/markdown.css">
 </head>
 <body>
   <div id="progress-bar"></div>
 
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="林野首页">
-      <span>LIN</span><span>YE</span>
+    <a class="brand" href="index.html" aria-label="Gin 首页">
+      <span>GIN</span>
     </a>
     <nav class="nav-bar">
       <a href="index.html" class="active">文章</a>
       <a href="index.html#collage">精选</a>
       <a href="about.html">关于</a>
-      <a href="mailto:hello@example.com">联系</a>
+      <a href="md.html">Markdown</a>
     </nav>
     <div class="header-tools">
       <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">
@@ -43,12 +43,15 @@
 
   <footer class="site-footer">
     <div class="narrow footer-inner">
-      <span>© <span id="year"></span> LIN YE · 保持好奇，保持简单</span>
-      <span><a href="index.html">首页</a><span class="footer-dot">·</span><a href="about.html">关于</a><span class="footer-dot">·</span><a href="mailto:hello@example.com">邮件</a></span>
+      <span>© <span id="year"></span> GIN · 保持好奇，保持简单</span>
+      <span><a href="index.html">首页</a><span class="footer-dot">·</span><a href="about.html">关于</a></span>
     </div>
   </footer>
 
+  <script src="assets/js/vendor/marked.min.js"></script>
+  <script src="assets/js/markdown.js"></script>
   <script src="assets/js/posts.js"></script>
+  <script src="assets/js/site-posts.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>

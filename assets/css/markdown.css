@@ -1,0 +1,47 @@
+/* Markdown 补充样式：表格 / 任务列表 / 代码语言标签 / 转换台布局 */
+.article-body h1 { margin: 46px 0 22px; font-family: var(--serif); font-size: 30px; line-height: 1.35; font-weight: 700; }
+.article-body h4, .article-body h5, .article-body h6 { margin: 30px 0 14px; font-size: 17px; font-weight: 700; }
+.article-body del { color: var(--muted); }
+.article-body [id] { scroll-margin-top: 96px; }
+.article-body p code, .article-body li code { white-space: pre-wrap; }
+.article-body table { width: 100%; margin: 32px 0; border-collapse: collapse; font-family: var(--sans); font-size: 14px; line-height: 1.7; }
+.article-body thead th { text-align: left; font-weight: 700; background: var(--paper-deep); }
+.article-body th, .article-body td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.article-body tbody tr:last-child td { border-bottom: 0; }
+.article-body pre.md-pre { position: relative; }
+.article-body pre[data-lang]::after { content: attr(data-lang); position: absolute; top: 0; right: 0; padding: 2px 10px;
+  border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0 6px 0 6px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--muted); background: var(--card); }
+.article-body li > input[type="checkbox"] { margin-right: 8px; accent-color: var(--blue); }
+.article-body ul:has(li > input[type="checkbox"]) { list-style: none; padding-left: 2px; }
+.md-workbench { padding-top: 120px; }
+.md-head { margin-bottom: 26px; }
+.md-title { margin: 10px 0 12px; font-family: var(--serif); font-size: clamp(28px, 4.4vw, 44px); line-height: 1.2; letter-spacing: -0.02em; }
+.md-sub { margin: 0; max-width: 62ch; color: var(--ink-soft); font-size: 15px; line-height: 1.9; }
+.md-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+.md-pane { display: flex; flex-direction: column; min-height: 460px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.md-pane-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px;
+  border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.md-actions { display: flex; gap: 6px; align-items: center; }
+.md-input { flex: 1; width: 100%; padding: 18px; border: 0; outline: none; resize: none; background: transparent;
+  color: var(--ink); font-family: var(--mono); font-size: 13px; line-height: 1.85; tab-size: 2; }
+.md-preview-wrap { flex: 1; padding: 26px 28px 34px; overflow: auto; }
+.md-preview-wrap .article-body { font-size: 16px; line-height: 1.95; }
+.md-empty { color: var(--muted); }
+.md-stats { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.md-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
+.md-btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border: 1px solid var(--ink);
+  border-radius: 999px; background: var(--ink); color: var(--paper); font-family: var(--sans); font-size: 13px;
+  letter-spacing: .02em; cursor: pointer; transition: opacity .2s var(--ease), transform .2s var(--ease); }
+.md-btn:hover { opacity: .82; transform: translateY(-1px); }
+.md-btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.md-msg { font-family: var(--mono); font-size: 11px; color: var(--blue); }
+.md-hint { margin-top: 14px; font-size: 12px; line-height: 1.9; color: var(--muted); }
+.md-hint code { font-family: var(--mono); padding: 1px 5px; border-radius: 3px; background: var(--paper-deep); }
+body.md-drag::after { content: '松开鼠标即可读取 .md 文件'; position: fixed; inset: 0; z-index: 99;
+  display: grid; place-items: center; pointer-events: none; background: rgba(42, 68, 245, .08);
+  color: var(--blue); font-family: var(--sans); font-size: 15px; letter-spacing: .04em; }
+@media (max-width: 860px) { .md-panel { grid-template-columns: 1fr; } .md-pane { min-height: 320px; } }
+body.md-standalone { margin: 0; padding: 56px 24px; background: var(--paper); color: var(--ink); }
+.md-standalone-inner { max-width: 720px; margin: 0 auto; padding: 52px 56px 60px; background: var(--card); border-radius: 8px; }
+@media (max-width: 640px) { body.md-standalone { padding: 24px 12px; } .md-standalone-inner { padding: 30px 22px 40px; } }
