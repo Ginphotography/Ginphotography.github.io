@@ -558,6 +558,8 @@ img { display: block; max-width: 100%; }
 .about-photo { position: relative; min-height: 340px; }
 .about-photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); border-radius: 0 8px 8px 0; }
 .about-photo .accent-blue { left: -20px; top: 28px; width: 44px; height: 44px; }
+.about-hero.solo { grid-template-columns: 1fr; }
+.about-intro.solo { border-radius: 8px; }
 .about-body {
   margin-top: 44px;
   padding: 46px 50px;
@@ -975,6 +977,27 @@ img { display: block; max-width: 100%; }
 }
 .toc-fab:hover { transform: translateY(-3px); background: #333330; }
 .toc-fab.open { background: var(--blue); }
+
+/* ---------- 中英切换悬浮按钮 ---------- */
+.lang-toggle {
+  position: fixed; right: 26px; bottom: 88px; z-index: 91;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 14px; border: 1px solid var(--line); border-radius: 3px;
+  background: var(--card); color: var(--ink); cursor: pointer;
+  font-family: var(--sans); font-size: 11px; letter-spacing: 0.06em;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.13);
+  transition: transform 0.25s var(--ease), border-color 0.2s ease, background 0.2s ease;
+}
+.lang-toggle:hover { transform: translateY(-3px); border-color: var(--blue); }
+.lang-toggle .lang-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 26px; padding: 3px 5px; border-radius: 2px;
+  background: var(--ink); color: var(--card);
+  font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0;
+}
+.lang-toggle .lang-text { white-space: nowrap; }
+/* 有目录按钮的文章页，把语言按钮再上移一层，避免重叠 */
+body:has(.toc-fab) .lang-toggle { bottom: 146px; }
 .toc-panel {
   position: fixed; right: 26px; bottom: 88px; z-index: 89;
   display: none; width: 290px; max-height: min(60vh, 460px); overflow-y: auto;
@@ -1104,6 +1127,8 @@ img { display: block; max-width: 100%; }
 @media (max-width: 760px) {
   .toc-fab { right: 16px; bottom: 20px; padding: 9px 13px; }
   .toc-panel { right: 16px; bottom: 72px; width: calc(100% - 32px); }
+  .lang-toggle { right: 16px; bottom: 76px; padding: 8px 12px; }
+  body:has(.toc-fab) .lang-toggle { bottom: 76px; right: 86px; }
   .site-cards { grid-template-columns: 1fr; }
   .share-bar { flex-direction: column; align-items: flex-start; }
   .search-result { grid-template-columns: 1fr 20px; }

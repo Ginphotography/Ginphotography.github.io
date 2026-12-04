@@ -11,6 +11,7 @@ const OUT_JS = path.join(ROOT, 'assets', 'js', 'posts.js');
 const OUT_JSON = path.join(ROOT, 'assets', 'js', 'posts.json');
 const DIST = path.join(ROOT, 'dist');
 const MD = require(path.join(ROOT, 'assets', 'js', 'markdown.js'));
+const Pages = require('./page2html.cjs');
 
 const strip = h => String(h).replace(/<[^>]+>/g, ' ').replace(/&[a-zA-Z#0-9]+;/g, ' ').replace(/\s+/g, ' ').trim();
 const list = v => !v ? [] : (Array.isArray(v) ? v : String(v).split(/[,，、]/)).map(s => String(s).trim()).filter(Boolean);
@@ -99,6 +100,7 @@ function build(options) {
     console.log('✔ 已导出 ' + posts.length + ' 个独立 HTML 到 dist/（图片目录 image/ 已复制）');
   }
   console.log('✔ 编译 ' + posts.length + ' 篇 markdown → assets/js/posts.js + posts.json');
+  Pages.build();
   return posts;
 }
 
@@ -110,13 +112,16 @@ if (require.main === module) {
   const EMIT = argv.includes('--html');
   if (WATCH) {
     build({ html: EMIT });
-    console.log('👀 正在监听 post/ …… Ctrl+C 退出');
+    console.log('👀 正在监听 post/ 与 page/ …… Ctrl+C 退出');
     fs.mkdirSync(POSTS_DIR, { recursive: true });
+    fs.mkdirSync(Pages.PAGES_DIR, { recursive: true });
     let t;
-    fs.watch(POSTS_DIR, () => {
+    const rebuild = () => {
       clearTimeout(t);
       t = setTimeout(() => { try { build({ html: EMIT }); } catch (e) { console.error('✖ ' + e.message); } }, 150);
-    });
+    };
+    fs.watch(POSTS_DIR, rebuild);
+    fs.watch(Pages.PAGES_DIR, rebuild);
   } else {
     build({ html: EMIT });
   }

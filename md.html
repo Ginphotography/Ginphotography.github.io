@@ -76,14 +76,14 @@
         <button class="md-btn md-btn-ghost" id="md-copymd" type="button">复制 Markdown</button>
         <span class="md-msg" id="md-msg"></span>
       </div>
-      <p class="md-hint">支持 front matter（<code>title / date / tags / excerpt / slug</code>）、代码块、表格、任务列表等常见 GFM 语法。<strong>发布文章：</strong>把 .md 放进 <code>post/</code>，图片放进 <code>image/</code> 并在文中写 <code>![说明](image/文件名)</code>。用 <code>npm run serve</code> 打开站点后刷新页面即可看到新文章，无需手动编译；部署到静态托管前运行一次 <code>npm run md</code> 即可。也可以用 <code>md.html?file=post/xxx.md</code> 预览站内文件。</p>
+      <p class="md-hint">支持 front matter（<code>title / date / tags / excerpt / slug</code>）、代码块、表格、任务列表等常见 GFM 语法。<strong>发布文章：</strong>把 .md 放进 <code>post/</code>，图片放进 <code>image/</code> 并在文中写 <code>![说明](image/文件名)</code>。<strong>制作页面：</strong>把 .md 放进 <code>page/</code>，例如 <code>page/about.md</code> 会自动变成 <code>about.html</code>，可在文件开头用 <code>title / eyebrow / subtitle / photo / description</code> 控制标题、眉标、简介与配图。用 <code>npm run serve</code> 打开站点后刷新即可看到更新，无需手动编译；部署到静态托管前运行一次 <code>npm run md</code> 即可。也可以用 <code>md.html?file=post/xxx.md</code> 预览站内文件。</p>
     </section>
   </main>
 
   <footer class="site-footer wide">
     <div class="footer-inner">
       <span>© <span id="year"></span> GIN · 保持好奇，保持简单</span>
-      <span class="footer-links"><a href="index.html">首页</a><span class="footer-dot">·</span><a href="archives.html">归档</a><span class="footer-dot">·</span><a href="tags.html">标签</a><span class="footer-dot">·</span><a href="categories.html">分类</a><span class="footer-dot">·</span><a href="links.html">友链</a><span class="footer-dot">·</span><a href="guestbook.html">留言</a><span class="footer-dot">·</span><a href="websites.html">网站</a><span class="footer-dot">·</span><a href="about.html">关于</a></span><a href="about.html">关于</a><span class="footer-dot">·</span><a href="md.html">Markdown</a></span>
+      <span class="footer-links"><a href="index.html">首页</a><span class="footer-dot">·</span><a href="archives.html">归档</a><span class="footer-dot">·</span><a href="tags.html">标签</a><span class="footer-dot">·</span><a href="categories.html">分类</a><span class="footer-dot">·</span><a href="links.html">友链</a><span class="footer-dot">·</span><a href="guestbook.html">留言</a><span class="footer-dot">·</span><a href="websites.html">网站</a><span class="footer-dot">·</span><a href="about.html">关于</a><span class="footer-dot">·</span><a href="md.html">Markdown</a></span>
     </div>
   </footer>
 
@@ -93,6 +93,7 @@
   <script src="assets/js/data.js"></script>
   <script src="assets/js/app.js"></script>
   <script src="assets/js/enhance.js"></script>
+  <script src="assets/js/i18n.js"></script>
   <script>
     (function () {
       'use strict';

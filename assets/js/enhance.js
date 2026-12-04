@@ -306,7 +306,13 @@
   }
 
   /* ---------- 启动 ---------- */
+  /* posts-ready 事件与超时兜底都可能触发 boot，必须去重，
+     否则文章页的分享栏、站点信息卡、目录会被渲染两遍。 */
+  var booted = false;
   function boot() {
+    if (booted) return;
+    booted = true;
+
     var host = document.getElementById('article-root');
     if (host) {
       var body = host.querySelector('.article-body');

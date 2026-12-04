@@ -5,6 +5,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { ROOT, collectPosts, postsJs, postsJson } = require('./md2html.cjs');
+const Pages = require('./page2html.cjs');
 
 const PORT = Number(process.argv[2] || process.env.PORT || 8787);
 const MIME = {
@@ -65,6 +66,13 @@ const server = http.createServer(function (req, res) {
     catch (e) { return send(res, 500, '编译 markdown 失败：' + e.message); }
   }
 
+  /* 页面：page/xxx.md -> /xxx.html，每次请求实时生成，放进去刷新即可 */
+  const pageMatch = /^\/([^/]+)\.html?$/.exec(pathname);
+  if (pageMatch && Pages.hasPage(pageMatch[1] + '.md')) {
+    try { return send(res, 200, Pages.pageHtml(Pages.fromMd(pageMatch[1] + '.md')), MIME['.html']); }
+    catch (e) { return send(res, 500, '编译页面失败：' + e.message); }
+  }
+
   const full = safeResolve(pathname === '/' ? '/index.html' : pathname);
   if (!full) return send(res, 404, 'Not found');
   fs.stat(full, function (err, st) {
@@ -79,7 +87,8 @@ const server = http.createServer(function (req, res) {
 function start(port) {
   function onListen() {
     console.log('✔ 站点已启动：http://localhost:' + port);
-    console.log('  把 .md 放进 post/、图片放进 image/，刷新页面即可看到更新。');
+    console.log('  文章：把 .md 放进 post/、图片放进 image/，刷新页面即可看到更新。');
+    console.log('  页面：把 .md 放进 page/（如 about.md → about.html），刷新即可看到更新。');
     console.log('  新增文章后刷新浏览器即可；Ctrl+C 退出。');
   }
   function onError(e) {
