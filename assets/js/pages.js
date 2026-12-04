@@ -264,8 +264,6 @@
           '<span class="env-seal">G</span>' +
         '</button>' +
         '<p class="guest-hint">点击信封展开信笺</p>' +
-        '<p class="guest-contact">欢迎来我邮箱 <a href="mailto:' + esc(D.site && D.site.email || '') + '">' +
-          esc(D.site && D.site.email || '') + '</a> 告诉我</p>' +
       '</div>' +
       '<div class="guest-main">' +
         '<form class="guest-form" id="guest-form">' +
