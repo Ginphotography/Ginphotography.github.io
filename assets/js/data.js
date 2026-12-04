@@ -56,6 +56,7 @@
     notice: {
       title: '公告',
       text: '欢迎关注我的微信公众号',
+      name: '清醒的活在当下',
       qr: 'image/links/wechat-qr.jpg'
     }
   };

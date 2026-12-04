@@ -305,6 +305,31 @@
     host.insertAdjacentHTML('beforeend', html);
   }
 
+  /* ---------- 关于页：社交链接 + 公众号（左右双栏） ---------- */
+  function initAboutConnect() {
+    var root = document.getElementById('about-connect');
+    if (!root) return;
+
+    var list = document.getElementById('about-social-list');
+    if (list) {
+      list.innerHTML = (D.socials || []).map(function (s) {
+        return '<a class="connect-social-item" href="' + esc(s.url) + '" target="_blank" rel="noopener" title="' + esc(s.name) + '">' +
+          '<span class="connect-social-icon" aria-hidden="true">' + esc(String(s.name || '').charAt(0)) + '</span>' +
+          '<span class="connect-social-name">' + esc(s.name) + '</span>' +
+          '<span class="connect-social-arrow" aria-hidden="true">↗</span></a>';
+      }).join('');
+    }
+
+    var qr = document.getElementById('about-wechat-qr');
+    if (qr && D.notice && D.notice.qr) qr.src = D.notice.qr;
+
+    var name = document.getElementById('about-wechat-name');
+    if (name) name.textContent = (D.notice && D.notice.name) || '';
+
+    var desc = document.getElementById('about-wechat-desc');
+    if (desc) desc.textContent = (D.notice && D.notice.text) || '';
+  }
+
   /* ---------- 启动 ---------- */
   /* posts-ready 事件与超时兜底都可能触发 boot，必须去重，
      否则文章页的分享栏、站点信息卡、目录会被渲染两遍。 */
@@ -312,6 +337,8 @@
   function boot() {
     if (booted) return;
     booted = true;
+
+    initAboutConnect();
 
     var host = document.getElementById('article-root');
     if (host) {

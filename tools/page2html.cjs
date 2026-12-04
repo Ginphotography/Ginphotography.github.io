@@ -64,6 +64,27 @@ function navHtml(activeSlug) {
 /* 生成完整 HTML（与站点风格一致） */
 function pageHtml(p) {
   const solo = !p.hero || !p.photo || p.photo.toLowerCase() === 'none';
+  const connectHtml = p.slug === 'about'
+    ? '      <section class="about-connect" id="about-connect" aria-label="关注我">\n' +
+      '        <div class="connect-panel connect-social">\n' +
+      '          <span class="eyebrow">Find me online</span>\n' +
+      '          <h2>个人社交链接</h2>\n' +
+      '          <p>在这些地方也能找到我。</p>\n' +
+      '          <div class="connect-social-list" id="about-social-list"></div>\n' +
+      '        </div>\n' +
+      '        <div class="connect-panel connect-wechat">\n' +
+      '          <span class="eyebrow">WeChat Official Account</span>\n' +
+      '          <h2>微信公众号</h2>\n' +
+      '          <div class="connect-wechat-row">\n' +
+      '            <img class="connect-qr" id="about-wechat-qr" alt="微信公众号二维码">\n' +
+      '            <div class="connect-wechat-copy">\n' +
+      '              <strong id="about-wechat-name"></strong>\n' +
+      '              <p id="about-wechat-desc"></p>\n' +
+      '            </div>\n' +
+      '          </div>\n' +
+      '        </div>\n' +
+      '      </section>\n'
+    : '';
   const heroHtml = p.hero
     ? '    <section class="about-top wide fade-in">\n' +
       '      <div class="about-hero' + (solo ? ' solo' : '') + '">\n' +
@@ -78,7 +99,8 @@ function pageHtml(p) {
         '          <span class="accent accent-blue"></span>\n' +
         '        </div>\n') +
       '      </div>\n\n' +
-      '      <article class="about-body">\n' + p.content + '\n      </article>\n' +
+      '      <article class="about-body">\n' + p.content + '\n      </article>\n\n' +
+      connectHtml +
       '    </section>\n'
     : '    <section class="article-top wide fade-in">\n' +
       '      <article class="article-body">\n' + p.content + '\n      </article>\n' +

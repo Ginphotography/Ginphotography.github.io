@@ -52,6 +52,8 @@
     '代码托管平台': 'Code hosting platform', '该网站的照片来源者': 'Source of the photos on this site',
     '代码仓库': 'Code repository', '博客原站': 'Original blog', '视频与日常': 'Videos & daily life',
     '公告': 'Notice', '欢迎关注我的微信公众号': 'Follow my WeChat Official Account',
+    '个人社交链接': 'Social Links', '在这些地方也能找到我。': 'You can find me here too.',
+    '微信公众号': 'WeChat Official Account', '清醒的活在当下': 'Soberly Living in the Present',
 
     /* 留言板 */
     '有什么想问的？': 'Anything to ask?', '有什么想看的？': 'Anything to see?',
