@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>林野 · 写下一点思考</title>
+  <meta name="description" content="林野的个人博客。关于设计、代码、阅读与生活的一些记录。">
+  <meta name="theme-color" content="#f3f2ee">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="林野首页">
+      <span>LIN</span><span>YE</span>
+    </a>
+    <nav class="nav-bar">
+      <a href="index.html" class="active">文章</a>
+      <a href="index.html#collage">精选</a>
+      <a href="about.html">关于</a>
+      <a href="mailto:hello@example.com">联系</a>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <button class="icon-btn" id="search-jump" type="button" aria-label="搜索文章" title="搜索文章">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="collage-hero wide fade-in">
+      <div class="hero-photo">
+        <img src="assets/images/hero-building.jpg" alt="黑白建筑摄影">
+        <span class="accent accent-blue"></span>
+      </div>
+      <div class="hero-side">
+        <div class="binary binary-one">0101101<br>0011010<br>1101001<br>0100110</div>
+        <img class="side-photo" src="assets/images/harvest.jpg" alt="黑白田野摄影">
+        <div class="binary binary-two">101001<br>010110<br>110010</div>
+        <span class="accent accent-pink"></span>
+      </div>
+      <a class="feature-card" id="feature-card" href="#"></a>
+    </section>
+
+    <section class="collage-grid wide" id="collage" aria-label="精选文章"></section>
+
+    <section class="archive narrow" id="posts">
+      <div class="archive-head">
+        <div>
+          <span class="eyebrow">The Archive</span>
+          <h2>文章归档</h2>
+        </div>
+        <span class="count" id="post-count"></span>
+      </div>
+      <div class="toolbar">
+        <div class="filters" id="filters"></div>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input class="search-input" id="search-input" type="search" placeholder="搜索文章…" aria-label="搜索文章">
+        </div>
+      </div>
+      <ul class="post-list" id="post-list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="narrow footer-inner">
+      <span>© <span id="year"></span> LIN YE · 保持好奇，保持简单</span>
+      <span><a href="index.html">首页</a><span class="footer-dot">·</span><a href="about.html">关于</a><span class="footer-dot">·</span><a href="mailto:hello@example.com">邮件</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/js/posts.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
