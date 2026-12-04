@@ -69,6 +69,11 @@
 
   function postUrl(post) { return 'post.html?slug=' + encodeURIComponent(post.slug); }
 
+  /* 把图片路径中的空格/中文逐段编码，保证 file:// 与 http 下都能加载 */
+  function imgSrc(url) {
+    return String(url || '').split('/').map(function (seg) { return encodeURIComponent(seg); }).join('/');
+  }
+
   /* ---------- 首页：精选拼贴 ---------- */
 
   var featureCard = document.getElementById('feature-card');
@@ -262,8 +267,13 @@
         return '<span class="post-tag">#' + tag + '</span>';
       }).join('');
 
+      var coverHtml = post.cover
+        ? '<figure class="article-cover"><img src="' + imgSrc(post.cover) + '" alt="' + post.title + '"></figure>'
+        : '';
+
       articleRoot.innerHTML =
         '<section class="article-top fade-in">' +
+          coverHtml +
           '<div class="article-head">' +
             '<div class="article-head-main">' +
               '<a class="back-link" href="index.html">← 返回文章列表</a>' +

@@ -3,7 +3,7 @@ title: 在AI时代我们真正该干什么
 date: 2026-11-29
 tags: [AI, 辅助学习, 方向]
 categories: [AI]
-cover: /image/photo/AI时代该干什么.webp
+cover: image/photo/AI时代该干什么.webp
 ---
 
 DeepSeek R1 发布那年，我开始使用 AI，当时的 AI 智商很低，几乎做不了什么事情，问它一点简单的问题它也不会做，所以我根本不用 AI 解决问题。

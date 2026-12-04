@@ -32,6 +32,7 @@
       tags: toList(p.tags),
       categories: toList(p.categories),
       excerpt: String(p.excerpt || ''),
+      cover: String(p.cover || ''),
       content: String(p.content || ''),
       source: p.source || ''
     };
@@ -56,6 +57,7 @@
       tags: meta.tags || meta.tag,
       categories: meta.categories || meta.category,
       excerpt: String(meta.excerpt || meta.description || (text.length > 80 ? text.slice(0, 80) + '…' : text)),
+      cover: String(meta.cover || ''),
       content: String(res.html).trim(),
       source: 'post/' + name
     });

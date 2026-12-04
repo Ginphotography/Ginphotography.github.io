@@ -35,6 +35,7 @@ function fromMd(file) {
     tags: list(meta.tags || meta.tag),
     categories: list(meta.categories || meta.category),
     excerpt,
+    cover: String(meta.cover || ''),
     content: String(res.html).trim(),
     source: 'post/' + file
   };
@@ -59,6 +60,7 @@ function clean(post) {
     content: post.content
   };
   if (post.source) o.source = post.source;
+  if (post.cover) o.cover = post.cover;
   return o;
 }
 

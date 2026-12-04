@@ -126,24 +126,6 @@
   }
   window.openSearch = openSearch;
 
-  /* ---------- 更多菜单 ---------- */
-  function initMoreMenu() {
-    var btn = document.getElementById('nav-more-btn');
-    var wrap = btn && btn.closest('.nav-more');
-    if (!btn || !wrap) return;
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var open = wrap.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    document.addEventListener('click', function (e) {
-      if (!wrap.contains(e.target)) {
-        wrap.classList.remove('open');
-        btn.setAttribute('aria-expanded', 'false');
-      }
-    });
-  }
-
   /* ---------- 代码高亮与复制 ---------- */
   function initCodeBlocks(body) {
     var pres = body.querySelectorAll('pre.md-pre');
@@ -340,9 +322,6 @@
       }
     }
   }
-
-  /* 导航菜单不依赖文章数据，立即初始化 */
-  initMoreMenu();
 
   if (window.POSTS_READY) boot();
   else {
