@@ -20,6 +20,131 @@
   }
   function posts() { return window.POSTS || []; }
 
+  /* ---------- 赞助按钮与弹窗（文章页、关于页共用） ---------- */
+  var donateGridIcon = '<svg viewBox="0 0 16 16" aria-hidden="true">' +
+    '<rect x="1.5" y="1.5" width="5" height="5" rx="1"/>' +
+    '<rect x="9.5" y="1.5" width="5" height="5" rx="1"/>' +
+    '<rect x="1.5" y="9.5" width="5" height="5" rx="1"/>' +
+    '<rect x="9.5" y="9.5" width="5" height="5" rx="1"/>' +
+    '</svg>';
+
+  function donateButtonHtml() {
+    return '<button class="donate-btn" type="button" data-donate>' +
+      donateGridIcon + '<span>赞助</span></button>';
+  }
+
+  var donateOverlay = null;
+  var donateMethods = [];
+  var donateActive = 0;
+  var donateScroll = '';
+
+  function donateConfig() {
+    return D.donate || { title: '赞助支持', desc: '', note: '', methods: [] };
+  }
+
+  function buildDonate() {
+    if (donateOverlay) return;
+    var cfg = donateConfig();
+    donateMethods = cfg.methods || [];
+
+    donateOverlay = document.createElement('div');
+    donateOverlay.className = 'donate-overlay';
+    donateOverlay.id = 'donate-overlay';
+    donateOverlay.innerHTML =
+      '<div class="donate-modal" role="dialog" aria-modal="true" aria-label="' + esc(cfg.title || '赞助支持') + '">' +
+        '<div class="donate-modal-head">' +
+          '<div>' +
+            '<span class="eyebrow">Support / 赞助</span>' +
+            '<h2>' + esc(cfg.title || '赞助支持') + '</h2>' +
+          '</div>' +
+          '<button class="donate-close" type="button" aria-label="关闭">×</button>' +
+        '</div>' +
+        (cfg.desc ? '<p class="donate-desc">' + esc(cfg.desc) + '</p>' : '') +
+        '<div class="donate-tabs" role="tablist"></div>' +
+        '<div class="donate-body"></div>' +
+        (cfg.note ? '<p class="donate-note">' + esc(cfg.note) + '</p>' : '') +
+      '</div>';
+    document.body.appendChild(donateOverlay);
+
+    var tabs = donateOverlay.querySelector('.donate-tabs');
+    tabs.innerHTML = donateMethods.map(function (m, i) {
+      return '<button class="donate-tab' + (i === 0 ? ' active' : '') + '" type="button" role="tab" data-i="' + i + '"' +
+        (i === 0 ? ' aria-selected="true"' : '') + '>' +
+        '<span class="donate-tab-icon" aria-hidden="true">' + esc(m.icon || String(m.name || '').charAt(0)) + '</span>' +
+        '<span>' + esc(m.name) + '</span></button>';
+    }).join('');
+
+    tabs.addEventListener('click', function (e) {
+      var tab = e.target.closest('.donate-tab');
+      if (!tab) return;
+      donateActive = Number(tab.getAttribute('data-i')) || 0;
+      renderDonateMethod();
+    });
+
+    donateOverlay.querySelector('.donate-close').addEventListener('click', closeDonate);
+    donateOverlay.addEventListener('click', function (e) {
+      if (e.target === donateOverlay) closeDonate();
+    });
+
+    renderDonateMethod();
+  }
+
+  function renderDonateMethod() {
+    if (!donateOverlay || !donateMethods.length) return;
+    var m = donateMethods[donateActive] || donateMethods[0];
+
+    var tabs = donateOverlay.querySelectorAll('.donate-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = i === donateActive;
+      tabs[i].classList.toggle('active', on);
+      if (on) tabs[i].setAttribute('aria-selected', 'true');
+      else tabs[i].removeAttribute('aria-selected');
+    }
+
+    var body = donateOverlay.querySelector('.donate-body');
+    body.innerHTML =
+      '<div class="donate-method">' +
+        (m.qr ? '<img class="donate-qr" src="' + esc(m.qr) + '" alt="' + esc(m.name) + '赞赏码" loading="lazy">' : '') +
+        '<div class="donate-method-copy">' +
+          '<strong>' + esc(m.title || m.name) + '</strong>' +
+          (m.hint ? '<p>' + esc(m.hint) + '</p>' : '') +
+          (m.tip ? '<p class="donate-tip">' + esc(m.tip) + '</p>' : '') +
+        '</div>' +
+      '</div>';
+    if (window.I18N && window.I18N.refresh) window.I18N.refresh();
+  }
+
+  function openDonate() {
+    buildDonate();
+    if (!donateOverlay || !donateMethods.length) return;
+    donateActive = 0;
+    renderDonateMethod();
+    donateOverlay.classList.add('open');
+    donateScroll = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    var close = donateOverlay.querySelector('.donate-close');
+    if (close) close.focus();
+  }
+  function closeDonate() {
+    if (!donateOverlay) return;
+    donateOverlay.classList.remove('open');
+    document.body.style.overflow = donateScroll;
+  }
+  window.openDonate = openDonate;
+
+  function initDonate() {
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-donate]');
+      if (!btn) return;
+      e.preventDefault();
+      openDonate();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && donateOverlay && donateOverlay.classList.contains('open')) closeDonate();
+    });
+  }
+  initDonate();
+
   /* ---------- 搜索弹窗 ---------- */
   var searchBuilt = false;
   var searchIndex = -1;
@@ -310,6 +435,12 @@
       '</div>';
     bottom.insertBefore(share, bottom.firstChild);
 
+    /* 赞助按钮：位于分享栏、标签之后，上一篇/下一篇之前 */
+    var donateRow = document.createElement('div');
+    donateRow.className = 'donate-row';
+    donateRow.innerHTML = donateButtonHtml();
+    bottom.insertBefore(donateRow, bottom.querySelector('.post-nav'));
+
     share.querySelector('[data-share="copy"]').addEventListener('click', function () {
       var btn = this;
       var done = function () {
@@ -459,7 +590,8 @@
     }
   }
 
-  if (window.POSTS_READY) boot();
+  /* 只有文章页需要等文章数据；关于页等非文章页立即渲染社交链接/二维码 */
+  if (window.POSTS_READY || !document.getElementById('article-root')) boot();
   else {
     document.addEventListener('posts-ready', boot, { once: true });
     setTimeout(boot, 3000);

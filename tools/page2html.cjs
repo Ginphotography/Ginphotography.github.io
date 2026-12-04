@@ -81,6 +81,17 @@ function pageHtml(p) {
       '              <p id="about-wechat-desc"></p>\n' +
       '            </div>\n' +
       '          </div>\n' +
+      '          <div class="connect-donate">\n' +
+      '            <button class="donate-btn" type="button" data-donate>\n' +
+      '              <svg viewBox="0 0 16 16" aria-hidden="true">' +
+      '<rect x="1.5" y="1.5" width="5" height="5" rx="1"/>' +
+      '<rect x="9.5" y="1.5" width="5" height="5" rx="1"/>' +
+      '<rect x="1.5" y="9.5" width="5" height="5" rx="1"/>' +
+      '<rect x="9.5" y="9.5" width="5" height="5" rx="1"/>' +
+      '</svg>\n' +
+      '              <span>赞助</span>\n' +
+      '            </button>\n' +
+      '          </div>\n' +
       '        </div>\n' +
       '      </section>\n'
     : '';

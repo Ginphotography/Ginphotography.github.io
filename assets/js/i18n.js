@@ -78,6 +78,17 @@
     'Share / 分享': 'Share', '复制链接': 'Copy link', '微博': 'Weibo',
     '最新文章': 'Latest posts', '站点信息': 'Site info',
 
+    /* 赞助弹窗 */
+    '赞助': 'Sponsor', 'Support / 赞助': 'Support', '赞助支持': 'Support this site',
+    '如果这篇文章对你有帮助，可以请我喝杯咖啡。': 'If this post helped you, you can buy me a coffee.',
+    '感谢每一份支持，你的鼓励是我继续写作的动力。':
+      'Thank you for every bit of support — your encouragement keeps me writing.',
+    '微信': 'WeChat', '支付宝': 'Alipay',
+    '微信支付': 'WeChat Pay',
+    '打开微信扫一扫，扫描下方赞赏码': 'Scan the QR code below with WeChat',
+    '打开支付宝扫一扫，扫描下方收款码': 'Scan the QR code below with Alipay',
+    '微信赞赏码': 'WeChat QR code', '支付宝赞赏码': 'Alipay QR code',
+
     /* 转换台 */
     '把 .md 文件变成网页': 'Turn .md files into web pages',
     '把文件拖进本页任意位置，或直接粘贴文本。预览与站内文章样式一致，可一键导出独立 HTML。':
