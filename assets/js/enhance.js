@@ -1,6 +1,6 @@
 /* ============================================================
    功能增强 —— 搜索弹窗 / 文章目录 / 代码高亮与复制 / 分享 / 站点信息
-   所有组件沿用原站拼贴风视觉，不改变既有布局
+   文章目录在桌面端常驻文章右侧，窄屏下折叠为右下角按钮
    ============================================================ */
 (function () {
   'use strict';
@@ -173,51 +173,119 @@
     document.body.removeChild(ta);
   }
 
-  /* ---------- 文章目录 ---------- */
-  function initToc(body, host) {
+  /* ---------- 文章目录：桌面常驻右侧，窄屏折叠 ---------- */
+  function initToc(body) {
     var heads = body.querySelectorAll('h2, h3, h4');
-    if (!heads.length) return;
+    var sidebar = document.getElementById('article-sidebar');
+    if (!heads.length) {
+      if (sidebar) sidebar.remove();
+      return;
+    }
 
-    var fab = document.createElement('button');
-    fab.className = 'toc-fab';
-    fab.type = 'button';
-    fab.title = '文章目录';
-    fab.setAttribute('aria-label', '文章目录');
-    fab.innerHTML = '<span>目录</span>';
+    document.body.classList.add('toc-page');
 
     var panel = document.createElement('nav');
     panel.className = 'toc-panel';
     panel.setAttribute('aria-label', '文章目录');
-    var list = '<div class="toc-head"><span class="eyebrow">Contents</span>' +
-      '<strong>文章目录</strong></div><div class="toc-list">';
+    panel.innerHTML =
+      '<div class="toc-head">' +
+        '<span class="toc-icon" aria-hidden="true"><i></i><i></i><i></i></span>' +
+        '<strong class="toc-title">目录</strong>' +
+        '<span class="toc-count">' + heads.length + '</span>' +
+        '<button class="toc-close" type="button" aria-label="关闭">×</button>' +
+      '</div>' +
+      '<div class="toc-list"></div>';
+
+    var links = [];
+    var list = panel.querySelector('.toc-list');
     for (var i = 0; i < heads.length; i++) {
       var h = heads[i];
       var id = h.id || ('toc-' + i);
       if (!h.id) h.id = id;
-      list += '<a class="toc-link level-' + h.tagName.toLowerCase() + '" href="#' + esc(id) + '">' +
-        esc(h.textContent.trim()) + '</a>';
+      var a = document.createElement('a');
+      a.className = 'toc-link level-' + h.tagName.toLowerCase();
+      a.href = '#' + id;
+      a.textContent = h.textContent.trim();
+      list.appendChild(a);
+      links.push(a);
     }
-    list += '</div>';
-    panel.innerHTML = list;
-    document.body.appendChild(fab);
-    document.body.appendChild(panel);
 
-    fab.addEventListener('click', function () {
-      panel.classList.toggle('open');
-      fab.classList.toggle('open');
+    if (sidebar) sidebar.appendChild(panel);
+    else document.body.appendChild(panel);
+
+    /* 当前章节高亮：取滚动位置上方最近的标题 */
+    var ticking = false;
+    function updateActive() {
+      ticking = false;
+      var offset = 150;
+      var activeIndex = 0;
+      for (var i = 0; i < heads.length; i++) {
+        if (heads[i].getBoundingClientRect().top <= offset) activeIndex = i;
+        else break;
+      }
+      for (var j = 0; j < links.length; j++) {
+        links[j].classList.toggle('active', j === activeIndex);
+        if (j === activeIndex) links[j].setAttribute('aria-current', 'location');
+        else links[j].removeAttribute('aria-current');
+      }
+    }
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateActive);
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    window.addEventListener('hashchange', updateActive);
+    updateActive();
+
+    /* 文章是动态渲染的，带 hash 打开时补做一次定位 */
+    if (window.location.hash) {
+      var hash = window.location.hash.slice(1);
+      try { hash = decodeURIComponent(hash); } catch (e) { /* 保留原始 hash */ }
+      for (var k = 0; k < heads.length; k++) {
+        if (heads[k].id === hash) {
+          setTimeout(function (target) {
+            target.scrollIntoView();
+            updateActive();
+          }, 60, heads[k]);
+          break;
+        }
+      }
+    }
+
+    /* 窄屏折叠按钮：桌面隐藏，目录卡片直接在侧栏中展示 */
+    var toggle = document.createElement('button');
+    toggle.className = 'toc-toggle';
+    toggle.type = 'button';
+    toggle.setAttribute('aria-label', '目录');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.innerHTML = '<span class="toc-icon" aria-hidden="true"><i></i><i></i><i></i></span>' +
+      '<span>目录</span>';
+    document.body.appendChild(toggle);
+
+    function setOpen(open) {
+      panel.classList.toggle('open', open);
+      document.body.classList.toggle('toc-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    toggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setOpen(!panel.classList.contains('open'));
     });
+    panel.querySelector('.toc-close').addEventListener('click', function () { setOpen(false); });
     panel.addEventListener('click', function (e) {
       var a = e.target.closest('a');
-      if (a) {
-        panel.classList.remove('open');
-        fab.classList.remove('open');
-      }
+      if (a) setOpen(false);
     });
     document.addEventListener('click', function (e) {
-      if (!panel.contains(e.target) && !fab.contains(e.target)) {
-        panel.classList.remove('open');
-        fab.classList.remove('open');
+      if (panel.classList.contains('open') && !panel.contains(e.target) && !toggle.contains(e.target)) {
+        setOpen(false);
       }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setOpen(false);
     });
   }
 
@@ -279,8 +347,11 @@
         '<h3>社交链接</h3>' +
         '<div class="social-links">' +
           (D.socials || []).map(function (s) {
-            return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener" title="' + esc(s.name) + '">' +
-              esc(s.name.charAt(0)) + '<span>' + esc(s.name) + '</span></a>';
+            return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener" title="' + esc(s.name) + '" aria-label="' + esc(s.name) + '">' +
+              (s.image
+                ? '<img src="' + esc(s.image) + '" alt="" aria-hidden="true">'
+                : '<span aria-hidden="true">' + esc(String(s.name || '').charAt(0)) + '</span>') +
+              '</a>';
           }).join('') +
         '</div>' +
       '</div>' +
@@ -313,10 +384,11 @@
     var list = document.getElementById('about-social-list');
     if (list) {
       list.innerHTML = (D.socials || []).map(function (s) {
-        return '<a class="connect-social-item" href="' + esc(s.url) + '" target="_blank" rel="noopener" title="' + esc(s.name) + '">' +
-          '<span class="connect-social-icon" aria-hidden="true">' + esc(String(s.name || '').charAt(0)) + '</span>' +
-          '<span class="connect-social-name">' + esc(s.name) + '</span>' +
-          '<span class="connect-social-arrow" aria-hidden="true">↗</span></a>';
+        return '<a class="connect-social-bubble" href="' + esc(s.url) + '" target="_blank" rel="noopener" title="' + esc(s.name) + '" aria-label="' + esc(s.name) + '">' +
+          (s.image
+            ? '<img src="' + esc(s.image) + '" alt="" aria-hidden="true">'
+            : '<span aria-hidden="true">' + esc(String(s.name || '').charAt(0)) + '</span>') +
+          '</a>';
       }).join('');
     }
 
@@ -329,6 +401,37 @@
     var desc = document.getElementById('about-wechat-desc');
     if (desc) desc.textContent = (D.notice && D.notice.text) || '';
   }
+
+  /* ---------- 顶部导航：下滑收起、上滑展开 ---------- */
+  function initAutoHideHeader() {
+    var header = document.querySelector('.site-header');
+    if (!header) return;
+
+    var lastY = Math.max(window.scrollY, 0);
+    var ticking = false;
+    var MIN_DELTA = 4;   // 忽略细微抖动
+    var REVEAL_TOP = 90; // 接近页面顶部时始终显示
+
+    function update() {
+      var y = Math.max(window.scrollY, 0);
+      var delta = y - lastY;
+      if (y <= REVEAL_TOP || delta < -MIN_DELTA) {
+        header.classList.remove('is-hidden');
+      } else if (delta > MIN_DELTA) {
+        header.classList.add('is-hidden');
+      }
+      lastY = y;
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      if (window.requestAnimationFrame) window.requestAnimationFrame(update);
+      else setTimeout(update, 16);
+    }, { passive: true });
+  }
+  initAutoHideHeader();
 
   /* ---------- 启动 ---------- */
   /* posts-ready 事件与超时兜底都可能触发 boot，必须去重，
@@ -345,7 +448,7 @@
       var body = host.querySelector('.article-body');
       if (body) {
         initCodeBlocks(body);
-        initToc(body, host);
+        initToc(body);
         var slug = new URLSearchParams(window.location.search).get('slug');
         var post = posts().find(function (p) { return p.slug === slug; });
         if (post) {

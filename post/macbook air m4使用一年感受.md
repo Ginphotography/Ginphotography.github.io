@@ -3,7 +3,7 @@ title: Macbook air m4使用一年感受
 date: 2026-08-30
 tags: [生活, mac, 电脑]
 categories: [电子产品, 电脑]
-cover: image/photo/macbook air m4/macbook air m4.jpeg
+cover: image/photo/macbook air m4/macbook air m4.webp
 ---
 
 大家好，我是Gin，我的MacBook电脑是去年暑假买的，今年暑假已经临近结束，这台电脑已经使用了一年了，今天我就来谈谈我这一年的使用感受。其实我还有很多功能都没有发现呢，欢迎大家通过邮件告诉我，我也会陆续去寻找好用的软件和技巧，如果发现特别好用的软件和技巧我将会更新博客文章的。

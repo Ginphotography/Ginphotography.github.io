@@ -10,7 +10,6 @@ const MD = require(path.join(ROOT, 'assets', 'js', 'markdown.js'));
 
 const NAV = [
   ['index.html', '文章'],
-  ['index.html#collage', '精选'],
   ['archives.html', '归档'],
   ['tags.html', '标签'],
   ['categories.html', '分类'],
@@ -40,7 +39,7 @@ function fromMd(file) {
   const res = MD.render(raw);
   const meta = res.meta || {};
   const slug = file.replace(/\.md$/i, '');
-  const photo = String(meta.photo === undefined ? 'assets/images/writer.jpg' : meta.photo).trim();
+  const photo = String(meta.photo === undefined ? 'assets/images/writer.webp' : meta.photo).trim();
   return {
     slug,
     title: String(meta.title || slug),
@@ -112,7 +111,7 @@ function pageHtml(p) {
     '  <title>' + esc(p.title) + ' · Gin</title>\n' +
     '  <meta name="description" content="' + esc(p.description) + '">\n' +
     '  <meta name="theme-color" content="#f3f2ee">\n' +
-    '  <link rel="icon" href="assets/images/hero-building.jpg">\n' +
+    '  <link rel="icon" href="assets/images/hero-building.webp">\n' +
     '  <link rel="stylesheet" href="assets/css/style.css">\n' +
     '  <link rel="stylesheet" href="assets/css/markdown.css">\n' +
     '  <script>\n' +

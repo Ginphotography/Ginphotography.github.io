@@ -14,7 +14,7 @@
   /* 中文 → 英文 词典（界面文案为主，按「整句优先、逐词兜底」匹配） */
   var DICT = {
     /* 导航 / 页脚 */
-    '文章': 'Posts', '精选': 'Featured', '归档': 'Archive', '标签': 'Tags',
+    '文章': 'Posts', '归档': 'Archive', '标签': 'Tags',
     '分类': 'Categories', '关于': 'About', '友情链接': 'Links', '留言板': 'Guestbook',
     '网站收藏': 'Websites', '首页': 'Home', '友链': 'Links', '留言': 'Guestbook',
     '网站': 'Websites', '关于我': 'About Me',

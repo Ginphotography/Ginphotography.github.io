@@ -74,7 +74,7 @@
     return String(url || '').split('/').map(function (seg) { return encodeURIComponent(seg); }).join('/');
   }
 
-  /* ---------- 首页：精选拼贴 ---------- */
+  /* ---------- 首页：最新文章推荐 ---------- */
 
   var featureCard = document.getElementById('feature-card');
   if (featureCard) {
@@ -89,60 +89,6 @@
     } else {
       featureCard.remove();
     }
-  }
-
-  var collage = document.getElementById('collage');
-  if (collage) {
-    var cards = posts.slice(1, 5);
-    var types = ['a', 'b', 'c', 'd'];
-    var photos = [null, 'assets/images/writer.jpg', null, 'assets/images/harvest.jpg'];
-    var binary = '010011<br>101101<br>001010<br>110100<br>010111';
-
-    cards.forEach(function (post, i) {
-      var link = document.createElement('a');
-      link.className = 'collage-card ' + types[i] + (photos[i] ? ' photo' : '');
-      link.href = postUrl(post);
-
-      if (photos[i]) {
-        link.innerHTML =
-          '<img src="' + photos[i] + '" alt="黑白摄影">' +
-          '<div class="photo-caption">' +
-            '<h3>' + post.title + '</h3>' +
-            '<span class="card-date">' + formatDate(post.date) + ' · ' + readingMinutes(post) + ' 分钟阅读</span>' +
-          '</div>';
-      } else if (types[i] === 'c') {
-        link.innerHTML =
-          '<div class="binary">' + binary + '</div>' +
-          '<span class="accent accent-red"></span>' +
-          '<div class="card-inner">' +
-            '<div><span class="card-date">' + formatDate(post.date) + '</span>' +
-            '<h3>' + post.title + '</h3><p>' + post.excerpt + '</p></div>' +
-            '<span class="eyebrow">Read →</span>' +
-          '</div>';
-      } else {
-        link.innerHTML =
-          '<div class="card-inner">' +
-            '<div><span class="eyebrow">' + (post.tags[0] || 'Note') + '</span>' +
-            '<h3>' + post.title + '</h3><p>' + post.excerpt + '</p></div>' +
-            '<span class="card-date">' + formatDate(post.date) + ' · ' + readingMinutes(post) + ' 分钟阅读</span>' +
-          '</div>';
-      }
-      collage.appendChild(link);
-    });
-
-    var aboutCard = document.createElement('a');
-    aboutCard.className = 'collage-card e';
-    aboutCard.href = 'about.html';
-    aboutCard.innerHTML =
-      '<div class="binary">' + binary + '</div>' +
-      '<span class="accent accent-blue"></span>' +
-      '<div class="card-inner">' +
-        '<div><span class="eyebrow">About</span>' +
-        '<h3>关于我，以及这个站点</h3>' +
-        '<p>一个关于设计、代码与日常观察的小站。写下那些值得停下来想一想的事情。</p></div>' +
-        '<span class="eyebrow">了解更多 →</span>' +
-      '</div>';
-    collage.appendChild(aboutCard);
   }
 
   /* ---------- 首页：文章归档 ---------- */
@@ -290,13 +236,18 @@
               '<span class="accent accent-pink"></span>' +
             '</div>' +
           '</div>' +
-          '<div class="article-card"><div class="article-body">' + post.content + '</div></div>' +
-          '<div class="article-bottom">' +
-            '<div class="article-tags"><span class="eyebrow">Tags</span>' + tagsHtml + '</div>' +
-            '<nav class="post-nav">' +
-              navItem(newer, '← 上一篇', 'prev') +
-              navItem(older, '下一篇 →', 'next') +
-            '</nav>' +
+          '<div class="article-layout">' +
+            '<div class="article-main">' +
+              '<div class="article-card"><div class="article-body">' + post.content + '</div></div>' +
+              '<div class="article-bottom">' +
+                '<div class="article-tags"><span class="eyebrow">Tags</span>' + tagsHtml + '</div>' +
+                '<nav class="post-nav">' +
+                  navItem(newer, '← 上一篇', 'prev') +
+                  navItem(older, '下一篇 →', 'next') +
+                '</nav>' +
+              '</div>' +
+            '</div>' +
+            '<aside class="article-sidebar" id="article-sidebar"></aside>' +
           '</div>' +
         '</section>';
     }
@@ -307,8 +258,7 @@
   /* 文章相关页面等数据就绪后再渲染；其他页面立即启动，超时兜底避免空白页 */
   var needsPosts = !!(document.getElementById('article-root') ||
     document.getElementById('post-list') ||
-    document.getElementById('feature-card') ||
-    document.getElementById('collage'));
+    document.getElementById('feature-card'));
   if (!needsPosts || window.POSTS_READY) boot();
   else {
     document.addEventListener('posts-ready', boot, { once: true });
