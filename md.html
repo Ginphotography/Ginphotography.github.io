@@ -17,7 +17,7 @@
     })();
   </script>
 </head>
-<body>
+<body data-page="md">
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Gin 首页"><span>GIN</span></a>
     <nav class="nav-bar">
@@ -75,8 +75,10 @@
         <button class="md-btn md-btn-ghost" id="md-copymd" type="button">复制 Markdown</button>
         <span class="md-msg" id="md-msg"></span>
       </div>
-      <p class="md-hint">支持 front matter（<code>title / date / tags / excerpt / slug</code>）、代码块、表格、任务列表等常见 GFM 语法。<strong>发布文章：</strong>把 .md 放进 <code>post/</code>，图片放进 <code>image/</code> 并在文中写 <code>![说明](image/文件名)</code>。<strong>制作页面：</strong>把 .md 放进 <code>page/</code>，例如 <code>page/about.md</code> 会自动变成 <code>about.html</code>，可在文件开头用 <code>title / eyebrow / subtitle / photo / description</code> 控制标题、眉标、简介与配图。用 <code>npm run serve</code> 打开站点后刷新即可看到更新，无需手动编译；部署到静态托管前运行一次 <code>npm run md</code> 即可。也可以用 <code>md.html?file=post/xxx.md</code> 预览站内文件。</p>
+      <p class="md-hint">支持 front matter（<code>title / eyebrow / order / class / draft</code>）、代码块、表格、任务列表等常见 GFM 语法。<strong>自定义任意页面：</strong>每个页面都有专属文件夹 <code>content/页面名/</code>，把 .md 放进去就会显示在该页面上，例如 <code>content/about/自我介绍.md</code> 出现在「关于」页、<code>content/index/公告.md</code> 出现在首页。可选文件夹：<code>index / archives / tags / categories / about / links / guestbook / websites / post / md</code>；文件开头可用 <code>title</code>（标题）、<code>eyebrow</code>（眉标）、<code>order</code>（排序，数字小在前）、<code>class</code>（附加样式，如 <code>card</code>）、<code>header: false</code>（隐藏标题区）、<code>draft: true</code>（暂存不显示）控制呈现。<strong>发布文章：</strong>把 .md 放进 <code>post/</code>，图片放进 <code>image/</code>，文中写 <code>![说明](image/文件名)</code> 即可。用 <code>npm run serve</code> 打开站点后刷新即可看到更新，无需手动编译；部署到静态托管前运行一次 <code>npm run md</code>。也可以用 <code>md.html?file=content/about/about.md</code> 预览站内文件。</p>
     </section>
+
+    <section class="page-md-wrap narrow" id="md-content"></section>
   </main>
 
   <footer class="site-footer wide">
@@ -90,6 +92,8 @@
   <script src="assets/js/markdown.js"></script>
   <script src="assets/js/vendor/highlight.common.min.js"></script>
   <script src="assets/js/data.js"></script>
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/content-render.js"></script>
   <script src="assets/js/app.js"></script>
   <script src="assets/js/enhance.js"></script>
   <script src="assets/js/i18n.js"></script>

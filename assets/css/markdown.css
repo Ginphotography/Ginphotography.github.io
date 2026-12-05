@@ -45,3 +45,20 @@ body.md-drag::after { content: '松开鼠标即可读取 .md 文件'; position: 
 body.md-standalone { margin: 0; padding: 56px 24px; background: var(--paper); color: var(--ink); }
 .md-standalone-inner { max-width: 720px; margin: 0 auto; padding: 52px 56px 60px; background: var(--card); border-radius: 8px; }
 @media (max-width: 640px) { body.md-standalone { padding: 24px 12px; } .md-standalone-inner { padding: 30px 22px 40px; } }
+
+/* ---------- 页面文件夹 md 内容（content/<页面>/*.md 自动生成） ---------- */
+.page-md-wrap { padding: 0 0 90px; }
+.md-content { display: block; }
+.md-content:empty { display: none; }
+.md-block { padding: 34px 0 40px; border-top: 1px solid var(--line); }
+.md-content > .md-block:first-child { border-top: 0; padding-top: 0; }
+.md-content > .md-block:last-child { padding-bottom: 0; }
+.md-block-head { margin-bottom: 20px; }
+.md-block-title { margin: 12px 0 0; font-family: var(--serif); font-size: 30px; line-height: 1.35; font-weight: 700; }
+.md-block .article-body p:last-child { margin-bottom: 0; }
+.md-block.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+  padding: 28px 30px; margin: 22px 0;
+}
+.md-content > .md-block.card:first-child { margin-top: 0; }
+@media (max-width: 640px) { .md-block.card { padding: 22px 18px; } }

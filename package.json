@@ -7,6 +7,7 @@
     "md": "node tools/md2html.cjs",
     "md:watch": "node tools/md2html.cjs --watch",
     "md:html": "node tools/md2html.cjs --html",
+    "content": "node tools/content.cjs",
     "serve": "node tools/server.cjs",
     "dev": "node tools/server.cjs"
   }

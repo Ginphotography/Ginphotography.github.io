@@ -17,7 +17,7 @@
     })();
   </script>
 </head>
-<body>
+<body data-page="about">
   <div id="progress-bar"></div>
 
   <header class="site-header">
@@ -59,24 +59,7 @@
         </div>
       </div>
 
-      <article class="about-body">
-<h1 id="关于我">关于我</h1>
-<h2 id="学历">学历</h2>
-<p>职高在读</p>
-<h2 id="专业">专业</h2>
-<p>机电技术应用（中职）</p>
-<h2 id="涉猎的技术">涉猎的技术</h2>
-<p>计算机技术
-电子技术</p>
-<h2 id="个人涉猎的全部技术栈">个人涉猎的全部技术栈</h2>
-<p>C基础
-C++基础
-Python语言
-Linux（CentOS、Ubuntu）
-Git项目管理</p>
-<h2 id="本人介绍及网站用途">本人介绍及网站用途</h2>
-<p>我是Gin，来自浙江。此网站主要用于发表我的技术博客使用，涉及机电技术和计算机技术。后续我将会将机电技术和计算机技术相结合，目前还在学习中。</p>
-      </article>
+      <article class="about-body" id="md-content"></article>
 
       <section class="about-connect" id="about-connect" aria-label="关注我">
         <div class="connect-panel connect-social">
@@ -115,6 +98,8 @@ Git项目管理</p>
 
   <script src="assets/js/vendor/highlight.common.min.js"></script>
   <script src="assets/js/data.js"></script>
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/content-render.js"></script>
   <script src="assets/js/app.js"></script>
   <script src="assets/js/enhance.js"></script>
   <script src="assets/js/i18n.js"></script>

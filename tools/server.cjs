@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-/* 本地预览服务器：请求时实时读取 post/*.md，放进去就能在网站上看到 */
+/* 本地预览服务器：请求时实时读取 post/ 与 content/ 下的 md，放进去就能在网站上看到 */
 'use strict';
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { ROOT, collectPosts, postsJs, postsJson } = require('./md2html.cjs');
-const Pages = require('./page2html.cjs');
+const Content = require('./content.cjs');
 
 const PORT = Number(process.argv[2] || process.env.PORT || 8787);
 const MIME = {
@@ -66,11 +66,14 @@ const server = http.createServer(function (req, res) {
     catch (e) { return send(res, 500, '编译 markdown 失败：' + e.message); }
   }
 
-  /* 页面：page/xxx.md -> /xxx.html，每次请求实时生成，放进去刷新即可 */
-  const pageMatch = /^\/([^/]+)\.html?$/.exec(pathname);
-  if (pageMatch && Pages.hasPage(pageMatch[1] + '.md')) {
-    try { return send(res, 200, Pages.pageHtml(Pages.fromMd(pageMatch[1] + '.md')), MIME['.html']); }
-    catch (e) { return send(res, 500, '编译页面失败：' + e.message); }
+  /* 页面内容每次请求都重新扫描 content/<页面>/*.md，放进去刷新即可 */
+  if (pathname === '/assets/js/content.js') {
+    try { return send(res, 200, Content.contentJs(Content.collect()), MIME['.js']); }
+    catch (e) { return send(res, 500, '编译页面内容失败：' + e.message); }
+  }
+  if (pathname === '/assets/js/content.json') {
+    try { return send(res, 200, Content.contentJson(Content.collect()), MIME['.json']); }
+    catch (e) { return send(res, 500, '编译页面内容失败：' + e.message); }
   }
 
   const full = safeResolve(pathname === '/' ? '/index.html' : pathname);
@@ -88,8 +91,9 @@ function start(port) {
   function onListen() {
     console.log('✔ 站点已启动：http://localhost:' + port);
     console.log('  文章：把 .md 放进 post/、图片放进 image/，刷新页面即可看到更新。');
-    console.log('  页面：把 .md 放进 page/（如 about.md → about.html），刷新即可看到更新。');
-    console.log('  新增文章后刷新浏览器即可；Ctrl+C 退出。');
+    console.log('  页面：把 .md 放进 content/<页面名>/（如 content/about/），刷新即可显示在该页。');
+    console.log('  可选页面：index / archives / tags / categories / about / links / guestbook / websites / post / md');
+    console.log('  放入新文件后刷新浏览器即可；Ctrl+C 退出。');
   }
   function onError(e) {
     if (e.code === 'EADDRINUSE' && port < PORT + 10) {

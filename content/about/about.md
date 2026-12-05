@@ -1,6 +1,7 @@
 ---
 title: 关于我
 eyebrow: About the author
+header: false
 subtitle: 记录技术、阅读与生活，相信简单的事情自有力量。
 description: 关于 Gin，以及这个博客的一些事情。
 ---
