@@ -1,6 +1,6 @@
 /* ============================================================
    站点数据 —— 对应原 Hexo 博客的 _data / 主题配置
-   编辑这里即可更新友链、社交链接与网站收藏
+   编辑这里即可更新友链、社交链接与我的产品
    ============================================================ */
 (function () {
   'use strict';
@@ -32,9 +32,7 @@
         title: '友情链接',
         desc: '',
         items: [
-          { name: 'MC李大爷', url: 'https://mcldy.github.io', avatar: 'image/links/ldl.webp', desc: 'friend' },
-          { name: 'Duck', url: 'https://publicstudio.dpdns.org/', avatar: 'image/links/duck.webp', desc: 'friend' },
-          { name: 'Linksphotography', url: 'https://space.bilibili.com/3816626', avatar: 'image/links/hellolinks.webp', desc: '该网站的照片来源者' }
+          { name: 'Cat', url: 'https://cat.codegin.top', avatar: 'image/links/cat.webp', desc: 'friend' }
         ]
       },
       {
@@ -47,8 +45,10 @@
       }
     ],
 
-    /* 对应 Hexo 的 website 页面 */
+    /* 我的产品 */
     websites: [
+      { name: 'Cash', url: 'https://cash.codegin.top', desc: '股票行情网站', tag: 'Finance' },
+      { name: 'Game', url: 'https://game.codegin.top', desc: '游戏网站', tag: 'Game' },
       { name: 'Ginphotography', url: 'https://github.com/Ginphotography', desc: '代码仓库', tag: 'GitHub' },
       { name: 'Codegin', url: 'http://www.codegin.top', desc: '博客原站', tag: 'Blog' },
       { name: 'Bilibili', url: 'https://space.bilibili.com/1764717602', desc: '视频与日常', tag: 'Video' }

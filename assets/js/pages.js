@@ -196,13 +196,13 @@
     root.innerHTML = html;
   }
 
-  /* ---------- 网站收藏 ---------- */
+  /* ---------- 我的产品 ---------- */
   function renderWebsites() {
     var root = document.getElementById('page-root');
     if (!root) return;
     var items = D.websites || [];
     if (!items.length) {
-      root.innerHTML = '<div class="page-empty">还没有收藏的网站。</div>';
+      root.innerHTML = '<div class="page-empty">还没有产品。</div>';
       return;
     }
     var html = '<div class="site-grid">';

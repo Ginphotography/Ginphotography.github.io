@@ -800,7 +800,7 @@ img { display: block; max-width: 100%; }
 .link-arrow { color: var(--muted); font-size: 13px; }
 .link-card:hover .link-arrow { color: var(--blue); }
 
-/* ---------- 网站收藏 ---------- */
+/* ---------- 我的产品 ---------- */
 .site-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .site-card {
   position: relative; display: flex; flex-direction: column; gap: 7px;
