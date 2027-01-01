@@ -235,12 +235,20 @@
       function navItem(target, label, cls) {
         if (!target) {
           return '<div class="post-nav-item ' + cls + ' disabled">' +
-            '<span class="post-nav-label">' + label + '</span>' +
-            '<span class="post-nav-title">没有了</span></div>';
+            '<div class="post-nav-content">' +
+              '<span class="post-nav-label">' + label + '</span>' +
+              '<span class="post-nav-title">没有了</span>' +
+            '</div></div>';
         }
-        return '<a class="post-nav-item ' + cls + '" href="' + postUrl(target) + '">' +
-          '<span class="post-nav-label">' + label + '</span>' +
-          '<span class="post-nav-title">' + target.title + '</span></a>';
+        var navCover = target.cover
+          ? '<img class="post-nav-cover" src="' + imgSrc(target.cover) + '" alt="" loading="lazy">'
+          : '';
+        return '<a class="post-nav-item ' + cls + (target.cover ? ' has-cover' : '') + '" href="' + postUrl(target) + '">' +
+          navCover +
+          '<div class="post-nav-content">' +
+            '<span class="post-nav-label">' + label + '</span>' +
+            '<span class="post-nav-title">' + target.title + '</span>' +
+          '</div></a>';
       }
 
       var tagsHtml = post.tags.map(function (tag) {
@@ -251,23 +259,30 @@
         ? '<figure class="article-cover"><img src="' + imgSrc(post.cover) + '" alt="' + post.title + '"></figure>'
         : '';
 
+      var postNum = String(index + 1).padStart(2, '0');
+      var totalNum = String(posts.length).padStart(2, '0');
+
       articleRoot.innerHTML =
         '<section class="article-top fade-in">' +
           coverHtml +
-          '<div class="article-head">' +
+          '<div class="article-head is-solo">' +
             '<div class="article-head-main">' +
-              '<a class="back-link" href="index.html">← 返回文章列表</a>' +
-              '<span class="eyebrow">' + (post.tags[0] || 'Note') + ' / Essay</span>' +
-              '<h1 class="article-title">' + post.title + '</h1>' +
-              '<div class="article-meta">' +
-                '<span>' + formatDate(post.date) + '</span><span>·</span>' +
-                '<span>' + readingMinutes(post) + ' 分钟阅读</span><span>·</span>' +
-                '<span>' + wordCount(post) + ' 字</span>' +
+              '<div class="article-head-row">' +
+                '<div class="article-head-copy">' +
+                  '<a class="back-link" href="index.html">← 返回文章列表</a>' +
+                  '<span class="eyebrow">' + (post.tags[0] || 'Note') + ' / Essay</span>' +
+                  '<h1 class="article-title">' + post.title + '</h1>' +
+                  '<div class="article-meta">' +
+                    '<span>' + formatDate(post.date) + '</span><span>·</span>' +
+                    '<span>' + readingMinutes(post) + ' 分钟阅读</span><span>·</span>' +
+                    '<span>' + wordCount(post) + ' 字</span>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="article-head-index" aria-hidden="true">' +
+                  '<span class="article-index-num">' + postNum + '</span>' +
+                  '<span class="article-index-total">/ ' + totalNum + '</span>' +
+                '</div>' +
               '</div>' +
-            '</div>' +
-            '<div class="article-head-side">' +
-              '<div class="binary">010011<br>101101<br>001010<br>110100<br>010111<br>101001</div>' +
-              '<span class="accent accent-pink"></span>' +
             '</div>' +
           '</div>' +
           '<div class="article-layout">' +

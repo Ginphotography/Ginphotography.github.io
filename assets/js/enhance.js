@@ -417,43 +417,16 @@
     });
   }
 
-  /* ---------- 分享 ---------- */
-  function initShare(host, post) {
+  /* ---------- 赞助按钮 ---------- */
+  function initShare(host) {
     var bottom = host.querySelector('.article-bottom');
     if (!bottom) return;
-    var url = window.location.href;
-    var title = post.title + ' · ' + (D.site && D.site.author || 'Gin');
-    var share = document.createElement('div');
-    share.className = 'share-bar';
-    share.innerHTML =
-      '<span class="eyebrow">Share / 分享</span>' +
-      '<div class="share-actions">' +
-        '<button class="share-btn" data-share="copy" type="button">复制链接</button>' +
-        '<a class="share-btn" target="_blank" rel="noopener" href="https://service.weibo.com/share/share.php?url=' +
-          encodeURIComponent(url) + '&title=' + encodeURIComponent(title) + '">微博</a>' +
-        '<a class="share-btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=' +
-          encodeURIComponent(url) + '&text=' + encodeURIComponent(title) + '">X</a>' +
-        '<a class="share-btn" href="mailto:?subject=' + encodeURIComponent(title) +
-          '&body=' + encodeURIComponent(url) + '">邮件</a>' +
-      '</div>';
-    bottom.insertBefore(share, bottom.firstChild);
 
-    /* 赞助按钮：位于分享栏、标签之后，上一篇/下一篇之前 */
+    /* 赞助按钮：位于标签之后，上一篇/下一篇之前 */
     var donateRow = document.createElement('div');
     donateRow.className = 'donate-row';
     donateRow.innerHTML = donateButtonHtml();
     bottom.insertBefore(donateRow, bottom.querySelector('.post-nav'));
-
-    share.querySelector('[data-share="copy"]').addEventListener('click', function () {
-      var btn = this;
-      var done = function () {
-        btn.textContent = '已复制 ✓';
-        setTimeout(function () { btn.textContent = '复制链接'; }, 1800);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(done).catch(function () { fallbackCopy(url, done); });
-      } else { fallbackCopy(url, done); }
-    });
   }
 
   /* ---------- 站点信息卡（对应 Butterfly 侧栏） ---------- */
@@ -567,6 +540,378 @@
   }
   initAutoHideHeader();
 
+  /* ---------- 导航栏下拉菜单（「分类」与「书架」通用） ---------- */
+  var navDropdownClosers = [];
+
+  function createNavDropdown(opts) {
+    var nav = document.querySelector('.nav-bar');
+    if (!nav) return;
+
+    (opts.removeHrefs || []).forEach(function (href) {
+      var extra = nav.querySelector('a[href="' + href + '"]');
+      if (extra) extra.remove();
+    });
+
+    var anchor = nav.querySelector('a[href="' + opts.anchorHref + '"]');
+    if (!anchor) return;
+
+    var page = document.body.getAttribute('data-page') || '';
+    var isGroupActive = opts.activePages.indexOf(page) !== -1;
+
+    var trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'nav-dropdown-trigger' + (isGroupActive ? ' active' : '');
+    trigger.setAttribute('aria-haspopup', 'menu');
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.innerHTML = '<span>' + opts.label + '</span><svg class="nav-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>';
+    anchor.parentNode.replaceChild(trigger, anchor);
+
+    var menu = document.createElement('div');
+    menu.className = 'nav-dropdown-menu';
+    menu.setAttribute('role', 'menu');
+    menu.innerHTML = opts.items.map(function (it) {
+      var active = it.pages.indexOf(page) !== -1;
+      return '<a class="nav-dropdown-item' + (active ? ' active' : '') + '" href="' + it.href + '" role="menuitem">' + it.label + '</a>';
+    }).join('');
+    document.body.appendChild(menu);
+
+    function positionMenu() {
+      var rect = trigger.getBoundingClientRect();
+      var menuW = Math.max(menu.offsetWidth, 128);
+      var left = rect.left + (rect.width - menuW) / 2;
+      left = Math.max(12, Math.min(left, window.innerWidth - menuW - 12));
+      menu.style.left = Math.round(left) + 'px';
+      menu.style.top = Math.round(rect.bottom + 10) + 'px';
+    }
+
+    function setOpen(open) {
+      if (open) {
+        navDropdownClosers.forEach(function (closeFn) { closeFn(); });
+        positionMenu();
+        menu.classList.add('open');
+        trigger.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+        if (window.I18N && window.I18N.refresh) window.I18N.refresh();
+      } else {
+        menu.classList.remove('open');
+        trigger.classList.remove('is-open');
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    }
+    navDropdownClosers.push(function () { setOpen(false); });
+
+    trigger.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      setOpen(!menu.classList.contains('open'));
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!menu.classList.contains('open')) return;
+      if (!menu.contains(e.target) && !trigger.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.classList.contains('open')) setOpen(false);
+    });
+    window.addEventListener('scroll', function () {
+      if (menu.classList.contains('open')) setOpen(false);
+    }, { passive: true });
+    window.addEventListener('resize', function () {
+      if (menu.classList.contains('open')) positionMenu();
+    });
+  }
+
+  createNavDropdown({
+    anchorHref: 'categories.html',
+    removeHrefs: ['tags.html'],
+    label: '分类',
+    activePages: ['categories', 'tags'],
+    items: [
+      { label: '分类页', href: 'categories.html', pages: ['categories'] },
+      { label: '标签页', href: 'tags.html', pages: ['tags'] }
+    ]
+  });
+
+  createNavDropdown({
+    anchorHref: 'books.html',
+    removeHrefs: ['podcasts.html'],
+    label: '书架',
+    activePages: ['books', 'no-review', 'podcasts'],
+    items: [
+      { label: '书架', href: 'books.html', pages: ['books', 'no-review'] },
+      { label: '播客', href: 'podcasts.html', pages: ['podcasts'] }
+    ]
+  });
+
+  /* ---------- 字号大小调整（位于中英文切换按钮左侧） ---------- */
+  var FONT_SCALE_KEY = 'gin-font-scale';
+  var FONT_SCALES = [0.8, 0.9, 1.0, 1.1, 1.2, 1.3];
+
+  function getSavedFontScale() {
+    try {
+      var v = parseFloat(localStorage.getItem(FONT_SCALE_KEY));
+      if (FONT_SCALES.indexOf(v) !== -1) return v;
+    } catch (e) {}
+    return 1.0;
+  }
+
+  function applyFontScale(scale) {
+    document.documentElement.style.setProperty('--font-scale', String(scale));
+    try { localStorage.setItem(FONT_SCALE_KEY, String(scale)); } catch (e) {}
+  }
+
+  function initFontSize() {
+    if (document.getElementById('font-size-toggle')) return;
+    var tools = document.querySelector('.header-tools');
+    if (!tools) return;
+
+    var current = getSavedFontScale();
+    applyFontScale(current);
+
+    var trigger = document.createElement('button');
+    trigger.id = 'font-size-toggle';
+    trigger.className = 'font-size-toggle';
+    trigger.type = 'button';
+    trigger.setAttribute('aria-label', '调整字号');
+    trigger.setAttribute('title', '调整字号');
+    trigger.setAttribute('aria-haspopup', 'menu');
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.textContent = 'Aa';
+
+    var menu = document.createElement('div');
+    menu.className = 'font-size-menu';
+    menu.setAttribute('role', 'dialog');
+    menu.setAttribute('aria-label', '调整字号');
+    menu.innerHTML =
+      '<div class="font-size-controls">' +
+        '<button type="button" class="font-size-step" data-dir="-1" aria-label="缩小字号">A-</button>' +
+        '<span class="font-size-value">' + Math.round(current * 100) + '%</span>' +
+        '<button type="button" class="font-size-step" data-dir="1" aria-label="放大字号">A+</button>' +
+      '</div>' +
+      '<button type="button" class="font-size-reset">重置</button>';
+    document.body.appendChild(menu);
+
+    var valEl = menu.querySelector('.font-size-value');
+    var decBtn = menu.querySelector('[data-dir="-1"]');
+    var incBtn = menu.querySelector('[data-dir="1"]');
+    var resetBtn = menu.querySelector('.font-size-reset');
+
+    function syncUI() {
+      var idx = FONT_SCALES.indexOf(current);
+      if (idx === -1) idx = 2;
+      valEl.textContent = Math.round(current * 100) + '%';
+      decBtn.disabled = idx <= 0;
+      incBtn.disabled = idx >= FONT_SCALES.length - 1;
+      resetBtn.disabled = current === 1.0;
+    }
+    syncUI();
+
+    function positionMenu() {
+      var rect = trigger.getBoundingClientRect();
+      var menuW = Math.max(menu.offsetWidth, 164);
+      var left = rect.right - menuW;
+      left = Math.max(12, Math.min(left, window.innerWidth - menuW - 12));
+      menu.style.left = Math.round(left) + 'px';
+      menu.style.top = Math.round(rect.bottom + 10) + 'px';
+    }
+
+    function setOpen(open) {
+      if (open) {
+        navDropdownClosers.forEach(function (closeFn) { closeFn(); });
+        positionMenu();
+        menu.classList.add('open');
+        trigger.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+        if (window.I18N && window.I18N.refresh) window.I18N.refresh();
+      } else {
+        menu.classList.remove('open');
+        trigger.classList.remove('is-open');
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    }
+    navDropdownClosers.push(function () { setOpen(false); });
+
+    trigger.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      setOpen(!menu.classList.contains('open'));
+    });
+
+    menu.addEventListener('click', function (e) {
+      var step = e.target.closest('.font-size-step');
+      if (step) {
+        var dir = Number(step.getAttribute('data-dir'));
+        var idx = FONT_SCALES.indexOf(current);
+        if (idx === -1) idx = 2;
+        var nextIdx = Math.max(0, Math.min(FONT_SCALES.length - 1, idx + dir));
+        current = FONT_SCALES[nextIdx];
+        applyFontScale(current);
+        syncUI();
+        return;
+      }
+      if (e.target.closest('.font-size-reset')) {
+        current = 1.0;
+        applyFontScale(current);
+        syncUI();
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!menu.classList.contains('open')) return;
+      if (!menu.contains(e.target) && !trigger.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.classList.contains('open')) setOpen(false);
+    });
+    window.addEventListener('scroll', function () {
+      if (menu.classList.contains('open')) setOpen(false);
+    }, { passive: true });
+    window.addEventListener('resize', function () {
+      if (menu.classList.contains('open')) positionMenu();
+    });
+
+    function mount() {
+      if (trigger.parentNode) return;
+      var langBtn = document.getElementById('lang-toggle');
+      if (langBtn && langBtn.parentNode === tools) {
+        tools.insertBefore(trigger, langBtn);
+      } else {
+        tools.insertBefore(trigger, tools.firstChild);
+      }
+    }
+
+    mount();
+    if (!document.getElementById('lang-toggle')) {
+      document.addEventListener('i18n-ready', function () {
+        var langBtn = document.getElementById('lang-toggle');
+        if (langBtn && langBtn.parentNode === tools && trigger.nextSibling !== langBtn) {
+          tools.insertBefore(trigger, langBtn);
+        }
+      }, { once: true });
+    }
+  }
+  initFontSize();
+
+  /* ---------- 各子页面头部右侧装饰卡片升级（跳过已有图片的页面） ---------- */
+  function initPageHeadSide() {
+    var sides = document.querySelectorAll('.page-head-side:not(.page-head-media)');
+    if (!sides.length) return;
+    var page = document.body.getAttribute('data-page') || '';
+    var configs = {
+      archives: {
+        label: 'TIMELINE',
+        sub: new Date().getFullYear(),
+        svg: '<circle cx="60" cy="60" r="44" stroke-opacity="0.16"/>' +
+             '<circle cx="60" cy="60" r="30" stroke-opacity="0.28" stroke-dasharray="4 4"/>' +
+             '<line x1="60" y1="16" x2="60" y2="104" stroke-opacity="0.2"/>' +
+             '<circle cx="60" cy="40" r="3.5" fill="currentColor" stroke="none"/>' +
+             '<circle cx="60" cy="62" r="3.5" fill="currentColor" fill-opacity="0.55" stroke="none"/>' +
+             '<circle cx="60" cy="82" r="2.5" fill="currentColor" fill-opacity="0.35" stroke="none"/>'
+      },
+      categories: {
+        label: 'TOPICS',
+        sub: 'INDEX',
+        svg: '<rect x="26" y="26" width="28" height="28" rx="7" stroke-opacity="0.32"/>' +
+             '<rect x="66" y="26" width="28" height="28" rx="7" stroke-opacity="0.18"/>' +
+             '<rect x="26" y="66" width="28" height="28" rx="7" stroke-opacity="0.18"/>' +
+             '<rect x="66" y="66" width="28" height="28" rx="7" stroke-opacity="0.38" fill="currentColor" fill-opacity="0.06"/>'
+      },
+      tags: {
+        label: 'TAGS',
+        sub: 'CLOUD',
+        svg: '<line x1="42" y1="24" x2="36" y2="96" stroke-opacity="0.3"/>' +
+             '<line x1="84" y1="24" x2="78" y2="96" stroke-opacity="0.3"/>' +
+             '<line x1="22" y1="45" x2="98" y2="45" stroke-opacity="0.22"/>' +
+             '<line x1="22" y1="75" x2="98" y2="75" stroke-opacity="0.22"/>'
+      },
+      books: {
+        label: 'READING',
+        sub: 'SHELF',
+        svg: '<rect x="26" y="34" width="14" height="58" rx="3" stroke-opacity="0.22"/>' +
+             '<rect x="46" y="24" width="16" height="68" rx="3" stroke-opacity="0.38" fill="currentColor" fill-opacity="0.05"/>' +
+             '<rect x="68" y="30" width="14" height="62" rx="3" stroke-opacity="0.26"/>' +
+             '<line x1="18" y1="92" x2="102" y2="92" stroke-opacity="0.32"/>'
+      },
+      podcasts: {
+        label: 'ON AIR',
+        sub: 'AUDIO',
+        svg: '<line x1="30" y1="52" x2="30" y2="68" stroke-width="3" stroke-linecap="round" stroke-opacity="0.25"/>' +
+             '<line x1="45" y1="36" x2="45" y2="84" stroke-width="3" stroke-linecap="round" stroke-opacity="0.45"/>' +
+             '<line x1="60" y1="24" x2="60" y2="96" stroke-width="3" stroke-linecap="round" stroke-opacity="0.65"/>' +
+             '<line x1="75" y1="40" x2="75" y2="80" stroke-width="3" stroke-linecap="round" stroke-opacity="0.4"/>' +
+             '<line x1="90" y1="50" x2="90" y2="70" stroke-width="3" stroke-linecap="round" stroke-opacity="0.25"/>'
+      },
+      links: {
+        label: 'NETWORK',
+        sub: 'SOCIAL',
+        svg: '<circle cx="60" cy="60" r="40" stroke-opacity="0.16" stroke-dasharray="3 5"/>' +
+             '<circle cx="60" cy="60" r="20" stroke-opacity="0.28"/>' +
+             '<circle cx="60" cy="20" r="4" fill="currentColor" fill-opacity="0.6" stroke="none"/>' +
+             '<circle cx="96" cy="70" r="4" fill="currentColor" fill-opacity="0.45" stroke="none"/>' +
+             '<circle cx="28" cy="82" r="3.5" fill="currentColor" fill-opacity="0.35" stroke="none"/>'
+      },
+      guestbook: {
+        label: 'SAY HI',
+        sub: 'NOTES',
+        svg: '<rect x="20" y="34" width="80" height="54" rx="10" stroke-opacity="0.3"/>' +
+             '<path d="M22 40 60 66 98 40" stroke-opacity="0.38" stroke-linejoin="round"/>'
+      },
+      videos: {
+        label: 'VIDEO',
+        sub: 'BILIBILI',
+        svg: '<rect x="18" y="28" width="84" height="64" rx="12" stroke-opacity="0.28"/>' +
+             '<polygon points="51,45 77,60 51,75" fill="currentColor" fill-opacity="0.72" stroke="none"/>'
+      }
+    };
+    var cfg = configs[page] || configs.archives;
+    for (var i = 0; i < sides.length; i++) {
+      var side = sides[i];
+      side.classList.add('side-editorial-card');
+      side.innerHTML =
+        '<svg class="side-emblem-svg" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">' +
+          cfg.svg +
+        '</svg>' +
+        '<div class="side-editorial-meta">' +
+          '<span class="side-editorial-label">' + cfg.label + '</span>' +
+          '<strong class="side-editorial-sub">' + cfg.sub + '</strong>' +
+        '</div>';
+    }
+  }
+  initPageHeadSide();
+
+  /* ---------- 自动在导航栏与页脚补充「视频」入口 ---------- */
+  function ensureVideosNav() {
+    var page = document.body.getAttribute('data-page') || '';
+    var nav = document.querySelector('.nav-bar');
+    if (nav && !nav.querySelector('a[href="videos.html"]')) {
+      var link = document.createElement('a');
+      link.href = 'videos.html';
+      link.textContent = '视频';
+      if (page === 'videos') link.className = 'active';
+      var aboutLink = nav.querySelector('a[href="about.html"]');
+      if (aboutLink) nav.insertBefore(link, aboutLink);
+      else nav.appendChild(link);
+    }
+    var footerLinks = document.querySelector('.footer-links');
+    if (footerLinks && !footerLinks.querySelector('a[href="videos.html"]')) {
+      var fLink = document.createElement('a');
+      fLink.href = 'videos.html';
+      fLink.textContent = '视频';
+      var dot = document.createElement('span');
+      dot.className = 'footer-dot';
+      dot.textContent = '·';
+      var fAbout = footerLinks.querySelector('a[href="about.html"]');
+      if (fAbout) {
+        footerLinks.insertBefore(fLink, fAbout);
+        footerLinks.insertBefore(dot, fAbout);
+      } else {
+        footerLinks.appendChild(dot);
+        footerLinks.appendChild(fLink);
+      }
+    }
+  }
+  ensureVideosNav();
+
   /* ---------- 启动 ---------- */
   /* posts-ready 事件与超时兜底都可能触发 boot，必须去重，
      否则文章页的分享栏、站点信息卡、目录会被渲染两遍。 */
@@ -587,7 +932,6 @@
         var post = posts().find(function (p) { return p.slug === slug; });
         if (post) {
           initShare(host, post);
-          initSiteCards(host);
         }
       }
     }

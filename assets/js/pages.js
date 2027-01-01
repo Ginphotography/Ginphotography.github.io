@@ -196,27 +196,39 @@
     root.innerHTML = html;
   }
 
-  /* ---------- 我的产品 ---------- */
+  /* ---------- 我们（我的产品 / 个人团队产品） ---------- */
   function renderWebsites() {
     var root = document.getElementById('page-root');
     if (!root) return;
-    var items = D.websites || [];
-    if (!items.length) {
-      root.innerHTML = '<div class="page-empty">还没有产品。</div>';
-      return;
-    }
-    var html = '<div class="site-grid">';
-    items.forEach(function (item, i) {
-      html += '<a class="site-card" href="' + esc(item.url) + '" target="_blank" rel="noopener">' +
-        '<span class="site-index">' + String(i + 1).padStart(2, '0') + '</span>' +
-        '<span class="site-tag">' + esc(item.tag || 'Site') + '</span>' +
-        '<strong>' + esc(item.name) + '</strong>' +
-        '<span class="site-desc">' + esc(item.desc || '') + '</span>' +
-        '<span class="site-url">' + esc(String(item.url).replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</span>' +
-        '<span class="site-arrow">↗</span>' +
-      '</a>';
+    var groups = [
+      { eyebrow: 'Personal', title: '我的产品', items: D.websites || [], empty: '还没有个人产品。' },
+      { eyebrow: 'Team', title: '个人团队产品', items: D.teamWebsites || [], empty: '即将上线，敬请期待。' }
+    ];
+    var html = '';
+    groups.forEach(function (g) {
+      html += '<section class="link-group">' +
+        '<div class="link-group-head">' +
+          '<span class="eyebrow">' + esc(g.eyebrow) + '</span>' +
+          '<h2>' + esc(g.title) + '</h2>' +
+        '</div>';
+      if (!g.items.length) {
+        html += '<div class="page-empty" style="padding:36px 0;">' + esc(g.empty) + '</div>';
+      } else {
+        html += '<div class="site-grid">';
+        g.items.forEach(function (item, i) {
+          html += '<a class="site-card" href="' + esc(item.url) + '" target="_blank" rel="noopener">' +
+            '<span class="site-index">' + String(i + 1).padStart(2, '0') + '</span>' +
+            '<span class="site-tag">' + esc(item.tag || 'Site') + '</span>' +
+            '<strong>' + esc(item.name) + '</strong>' +
+            '<span class="site-desc">' + esc(item.desc || '') + '</span>' +
+            '<span class="site-url">' + esc(String(item.url).replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</span>' +
+            '<span class="site-arrow">↗</span>' +
+          '</a>';
+        });
+        html += '</div>';
+      }
+      html += '</section>';
     });
-    html += '</div>';
     root.innerHTML = html;
   }
 

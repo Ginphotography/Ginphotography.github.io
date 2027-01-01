@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>播客 · Gin</title>
+  <meta name="description" content="常听的播客节目与介绍。">
+  <meta name="theme-color" content="#080808">
+  <link rel="icon" type="image/jpeg" href="assets/images/favicon.jpg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.setAttribute('data-theme', 'dark');try{localStorage.setItem('theme','dark');}catch(e){}</script>
+</head>
+<body data-page="podcasts">
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Gin 首页">
+      <span>Gin</span>
+    </a>
+    <nav class="nav-bar">
+      <a href="index.html">文章</a>
+      <a href="archives.html">归档</a>
+      <a href="categories.html">分类</a>
+      <a href="books.html" class="active">书架</a>
+      <a href="about.html">关于</a>
+      <a href="websites.html">我们</a>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-btn" id="search-jump" type="button" aria-label="搜索文章" title="搜索文章">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-top wide fade-in">
+      <div class="page-head">
+        <div class="page-head-main">
+          <span class="eyebrow">Podcasts</span>
+          <h1>播客</h1>
+          <p>在通勤、散步和独处时陪伴我的声音。</p>
+          <div class="page-stats">
+            <span><strong>13</strong> 档节目</span>
+          </div>
+        </div>
+        <div class="page-head-side">
+          <div class="binary">010011<br>101101<br>001010<br>110100<br>010111<br>101001</div>
+          <span class="accent accent-blue"></span>
+        </div>
+      </div>
+
+      <div class="podcast-grid">
+        <article class="podcast-card">
+          <div class="podcast-cover">
+            <img src="assets/images/podcasts/01_aotu_radio.webp" alt="凹凸电波 AOTU RADIO 封面" loading="lazy">
+          </div>
+          <div class="podcast-info">
+            <strong class="podcast-title">凹凸电波</strong>
+            <span class="podcast-sub">AOTU RADIO</span>
+            <p class="podcast-desc">轻松幽默的青年脱口秀与闲聊播客，聊生活日常、成长故事与社会趣闻。</p>
+          </div>
+        </article>
+
+        <article class="podcast-card">
+          <div class="podcast-cover">
+            <img src="assets/images/podcasts/02_bannatie.webp" alt="半拿铁 Caffè breve 封面" loading="lazy">
+          </div>
+          <div class="podcast-info">
+            <strong class="podcast-title">半拿铁</strong>
+            <span class="podcast-sub">Caffè breve</span>
+            <p class="podcast-desc">商业沉浮录播客，以故事化的方式讲述中外企业与品牌的发展历程与商业风云。</p>
+          </div>
+        </article>
+
+        <article class="podcast-card">
+          <div class="podcast-cover">
+            <img src="assets/images/podcasts/03_deyiwangxing.webp" alt="得意忘形 封面" loading="lazy">
+          </div>
+          <div class="podcast-info">
+            <strong class="podcast-title">得意忘形</strong>
+            <span class="podcast-sub">自我探索与哲学</span>
+            <p class="podcast-desc">围绕认知、心理学、自我探索与生活哲学的深度对话播客，探讨如何更清醒、自在地生活。</p>
+          </div>
+        </article>
+
+        <article class="podcast-card">
+          <div class="podcast-cover">
+            <img src="assets/images/podcasts/04_guigu101.webp" alt="硅谷101 封面" loading="lazy">
+          </div>
+          <div class="podcast-info">
+            <strong class="podcast-title">硅谷101</strong>
+            <span class="podcast-sub">The Silicon Valleyer With Jane</span>
+            <p class="podcast-desc">聚焦硅谷科技前沿、人工智能、创投趋势与全球商业动态的深度访谈播客。</p>
+          </div>
+        </article>
+
+        <article class="podcast-card">
+          <div class="podcast-cover">
+            <img src="assets/images/podcasts/05_luoyonghao.webp" alt="罗永浩的十字路口 封面" loading="lazy">
+          </div>
+          <div class="podcast-info">
+            <strong class="podcast-title">罗永浩的十字路口</strong>
+            <span class="podcast-sub">深度长对话</span>
+            <p class="podcast-desc">罗永浩主持的深度长对话播客，与各行业创业者、创作者及思想者探讨选择、产品与人生。</p>
+          </div>
+        </article>
+
+        <article class="podcast-card">
+          <div class="podcast-cover">
+            <img src="assets/images/podcasts/06_qingdaokuaima.webp" alt="轻刀快马 封面" loading="lazy">
+          </div>
+          <div class="podcast-info">
+            <strong class="podcast-title">轻刀快马</strong>
+            <span class="podcast-sub">QING DAO KUAI MA</span>
+            <p class="podcast-desc">节奏明快、观点鲜明的播客节目，轻松锐利地聊科技、商业与时代议题。</p>
+          </div>
+        </article>
+
+        <article class="podcast-card">
+          <div class="podcast-cover">
+            <img src="assets/images/podcasts/07_shengdong.webp" alt="声动早咖啡 封面" loading="lazy">
+          </div>
+          <div class="podcast-info">
+            <strong class="podcast-title">声动早咖啡</strong>
+            <span class="podcast-sub">Espresso · 声动活泼</span>
+            <p class="podcast-desc">工作日早晨约 15 分钟的轻量资讯播客，快速梳理全球科技、商业与财经新动态。</p>
+          </div>
+        </article>
+
+        <article class="podcast-card">
+          <div class="podcast-cover">
+            <img src="assets/images/podcasts/08_wandianliao.webp" alt="晚点聊 LateTalk 封面" loading="lazy">
+          </div>
+          <div class="podcast-info">
+            <strong class="podcast-title">晚点聊</strong>
+            <span class="podcast-sub">LateTalk</span>
+            <p class="podcast-desc">《晚点 LatePost》出品的商业科技对谈播客，深入拆解互联网、AI 与产业一线的真实故事。</p>
+          </div>
+        </article>
+
+        <article class="podcast-card">
+          <div class="podcast-cover">
+            <img src="assets/images/podcasts/09_wurenzhixiao.webp" alt="无人知晓 封面" loading="lazy">
+          </div>
+          <div class="podcast-info">
+            <strong class="podcast-title">无人知晓</strong>
+            <span class="podcast-sub">孟岩</span>
+            <p class="podcast-desc">孟岩主持的深度访谈与思考播客，围绕投资、阅读、认知与生命意义展开长对话。</p>
+          </div>
+        </article>
+
+        <article class="podcast-card">
+          <div class="podcast-cover">
+            <img src="assets/images/podcasts/10_xixifu.webp" alt="西西弗高速 封面" loading="lazy">
+          </div>
+          <div class="podcast-info">
+            <strong class="podcast-title">西西弗高速</strong>
+            <span class="podcast-sub">Sis Freeway</span>
+            <p class="podcast-desc">聚焦个人成长、内容创作、职场思考与自我对话的播客，记录在路上不断推进的日常。</p>
+          </div>
+        </article>
+
+        <article class="podcast-card">
+          <div class="podcast-cover">
+            <img src="assets/images/podcasts/11_zhixing.webp" alt="知行小酒馆 封面" loading="lazy">
+          </div>
+          <div class="podcast-info">
+            <strong class="podcast-title">知行小酒馆</strong>
+            <span class="podcast-sub">投资与生活</span>
+            <p class="podcast-desc">围绕个人理财、长期主义、生活方式与投资心态展开的对谈播客，像在深夜小酒馆里聊钱与人生。</p>
+          </div>
+        </article>
+
+        <article class="podcast-card">
+          <div class="podcast-cover">
+            <img src="assets/images/podcasts/12_ziwojinhualun.webp" alt="自我进化论 封面" loading="lazy">
+          </div>
+          <div class="podcast-info">
+            <strong class="podcast-title">自我进化论</strong>
+            <span class="podcast-sub">SELF-EVOLUTION</span>
+            <p class="podcast-desc">关注自我成长、情绪觉察、个人习惯与认知升级的播客节目，记录不断迭代自我的过程。</p>
+          </div>
+        </article>
+
+        <article class="podcast-card">
+          <div class="podcast-cover">
+            <img src="assets/images/podcasts/13_allears.webp" alt="All Ears English 封面" loading="lazy">
+          </div>
+          <div class="podcast-info">
+            <strong class="podcast-title">All Ears English</strong>
+            <span class="podcast-sub">With Lindsay and Michelle</span>
+            <p class="podcast-desc">地道美式英语学习播客，由 Lindsay 和 Michelle 主持，以自然对话讲解实用表达、文化习惯与沟通技巧。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wide">
+    <div class="footer-inner">
+      <span>© <span id="year"></span> GIN · 保持好奇，保持简单</span>
+      <span class="footer-links"><a href="index.html">首页</a><span class="footer-dot">·</span><a href="archives.html">归档</a><span class="footer-dot">·</span><a href="tags.html">标签</a><span class="footer-dot">·</span><a href="categories.html">分类</a><span class="footer-dot">·</span><a href="books.html">书架</a><span class="footer-dot">·</span><a href="podcasts.html">播客</a><span class="footer-dot">·</span><a href="websites.html">我们</a><span class="footer-dot">·</span><a href="about.html">关于</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/js/vendor/marked.min.js"></script>
+  <script src="assets/js/markdown.js"></script>
+  <script src="assets/js/posts.js"></script>
+  <script src="assets/js/site-posts.js"></script>
+  <script src="assets/js/vendor/highlight.common.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/content-render.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/enhance.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</body>
+</html>

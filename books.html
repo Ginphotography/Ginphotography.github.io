@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>书架 · Gin</title>
+  <meta name="description" content="读过的书与留下的印记。">
+  <meta name="theme-color" content="#080808">
+  <link rel="icon" type="image/jpeg" href="assets/images/favicon.jpg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.setAttribute('data-theme', 'dark');try{localStorage.setItem('theme','dark');}catch(e){}</script>
+</head>
+<body data-page="books">
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Gin 首页">
+      <span>Gin</span>
+    </a>
+    <nav class="nav-bar">
+      <a href="index.html">文章</a>
+      <a href="archives.html">归档</a>
+      <a href="categories.html">分类</a>
+      <a href="books.html" class="active">书架</a>
+      <a href="about.html">关于</a>
+      <a href="websites.html">我们</a>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-btn" id="search-jump" type="button" aria-label="搜索文章" title="搜索文章">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-top wide fade-in">
+      <div class="page-head">
+        <div class="page-head-main">
+          <span class="eyebrow">Reading Shelf</span>
+          <h1>书架</h1>
+          <p>读过的书与留下的印记。</p>
+          <div class="page-stats">
+            <span><strong>13</strong> 册藏书</span>
+            <span><strong>5</strong> 篇书评</span>
+          </div>
+        </div>
+        <div class="page-head-side">
+          <div class="binary">010011<br>101101<br>001010<br>110100<br>010111<br>101001</div>
+          <span class="accent accent-blue"></span>
+        </div>
+      </div>
+
+      <div class="book-grid">
+        <!-- 已写书评（永久置顶） -->
+        <article class="book-card has-review">
+          <a class="book-cover-link" href="post.html?slug=%E9%B1%BC%E4%B8%8D%E5%AD%98%E5%9C%A8" aria-label="阅读《鱼不存在》书评">
+            <div class="book-cover is-contain">
+              <img src="assets/images/books/05_yubucunzai.webp" alt="鱼不存在 封面" loading="lazy">
+            </div>
+          </a>
+          <div class="book-info">
+            <strong class="book-title">鱼不存在</strong>
+            <span class="book-author">〔美〕露露·米勒</span>
+            <span class="book-publisher">湖南文艺出版社</span>
+            <a class="book-review-badge" href="post.html?slug=%E9%B1%BC%E4%B8%8D%E5%AD%98%E5%9C%A8">已写书评 ↗</a>
+          </div>
+        </article>
+
+        <article class="book-card has-review">
+          <a class="book-cover-link" href="post.html?slug=%E4%B9%8C%E5%90%88%E4%B9%8B%E4%BC%97" aria-label="阅读《乌合之众》书评">
+            <div class="book-cover">
+              <img src="assets/images/books/06_wuhezhizhong.webp" alt="乌合之众 封面" loading="lazy">
+            </div>
+          </a>
+          <div class="book-info">
+            <strong class="book-title">乌合之众</strong>
+            <span class="book-author">〔法〕古斯塔夫·勒庞</span>
+            <span class="book-publisher">中央编译出版社</span>
+            <a class="book-review-badge" href="post.html?slug=%E4%B9%8C%E5%90%88%E4%B9%8B%E4%BC%97">已写书评 ↗</a>
+          </div>
+        </article>
+
+        <article class="book-card has-review">
+          <a class="book-cover-link" href="post.html?slug=%E5%B0%8F%E5%B2%9B%E7%BB%8F%E6%B5%8E%E5%AD%A6" aria-label="阅读《小岛经济学》书评">
+            <div class="book-cover">
+              <img src="assets/images/books/09_xiaodaojingjixue.webp" alt="小岛经济学 封面" loading="lazy">
+            </div>
+          </a>
+          <div class="book-info">
+            <strong class="book-title">小岛经济学</strong>
+            <span class="book-author">〔美〕彼得·D. 希夫 / 安德鲁·J. 希夫</span>
+            <span class="book-publisher">中信出版社</span>
+            <a class="book-review-badge" href="post.html?slug=%E5%B0%8F%E5%B2%9B%E7%BB%8F%E6%B5%8E%E5%AD%A6">已写书评 ↗</a>
+          </div>
+        </article>
+
+        <article class="book-card has-review">
+          <a class="book-cover-link" href="post.html?slug=%E9%87%91%E9%92%B1%E5%BF%83%E7%90%86%E5%AD%A6" aria-label="阅读《金钱心理学》书评">
+            <div class="book-cover">
+              <img src="assets/images/books/10_jinqianxinlixue.webp" alt="金钱心理学 封面" loading="lazy">
+            </div>
+          </a>
+          <div class="book-info">
+            <strong class="book-title">金钱心理学</strong>
+            <span class="book-author">〔美〕摩根·豪泽尔</span>
+            <span class="book-publisher">民主与建设出版社</span>
+            <a class="book-review-badge" href="post.html?slug=%E9%87%91%E9%92%B1%E5%BF%83%E7%90%86%E5%AD%A6">已写书评 ↗</a>
+          </div>
+        </article>
+
+        <article class="book-card has-review">
+          <a class="book-cover-link" href="post.html?slug=%E8%BA%AB%E5%BF%83%E5%90%88%E4%B8%80%E7%9A%84%E5%A5%87%E8%BF%B9%E5%8A%9B%E9%87%8F" aria-label="阅读《身心合一的奇迹力量》书评">
+            <div class="book-cover is-contain">
+              <img src="assets/images/books/12_innergame.webp" alt="身心合一的奇迹力量 封面" loading="lazy">
+            </div>
+          </a>
+          <div class="book-info">
+            <strong class="book-title">身心合一的奇迹力量</strong>
+            <span class="book-author">〔美〕提摩西·加尔韦</span>
+            <span class="book-publisher">华夏出版社</span>
+            <a class="book-review-badge" href="post.html?slug=%E8%BA%AB%E5%BF%83%E5%90%88%E4%B8%80%E7%9A%84%E5%A5%87%E8%BF%B9%E5%8A%9B%E9%87%8F">已写书评 ↗</a>
+          </div>
+        </article>
+
+        <!-- 暂未写书评 -->
+        <article class="book-card">
+          <a class="book-cover-link" href="no-review.html" aria-label="秋园（暂无书评）">
+            <div class="book-cover">
+              <img src="assets/images/books/01_qiuyuan.webp" alt="秋园 封面" loading="lazy">
+            </div>
+          </a>
+          <div class="book-info">
+            <strong class="book-title">秋园</strong>
+            <span class="book-author">杨本芬</span>
+            <span class="book-publisher">北京联合出版公司</span>
+          </div>
+        </article>
+
+        <article class="book-card">
+          <a class="book-cover-link" href="no-review.html" aria-label="洗澡（暂无书评）">
+            <div class="book-cover">
+              <img src="assets/images/books/02_xizao.webp" alt="洗澡 封面" loading="lazy">
+            </div>
+          </a>
+          <div class="book-info">
+            <strong class="book-title">洗澡</strong>
+            <span class="book-author">杨绛</span>
+            <span class="book-publisher">生活·读书·新知三联书店</span>
+          </div>
+        </article>
+
+        <article class="book-card">
+          <a class="book-cover-link" href="no-review.html" aria-label="局外人（暂无书评）">
+            <div class="book-cover">
+              <img src="assets/images/books/03_juwairen.webp" alt="局外人 封面" loading="lazy">
+            </div>
+          </a>
+          <div class="book-info">
+            <strong class="book-title">局外人</strong>
+            <span class="book-author">〔法〕阿尔贝·加缪</span>
+            <span class="book-publisher">上海译文出版社</span>
+          </div>
+        </article>
+
+        <article class="book-card">
+          <a class="book-cover-link" href="no-review.html" aria-label="兄弟（暂无书评）">
+            <div class="book-cover">
+              <img src="assets/images/books/04_xiongdi.webp" alt="兄弟 封面" loading="lazy">
+            </div>
+          </a>
+          <div class="book-info">
+            <strong class="book-title">兄弟</strong>
+            <span class="book-author">余华</span>
+            <span class="book-publisher">北京十月文艺出版社</span>
+          </div>
+        </article>
+
+        <article class="book-card">
+          <a class="book-cover-link" href="no-review.html" aria-label="活着（暂无书评）">
+            <div class="book-cover">
+              <img src="assets/images/books/07_huozhe.webp" alt="活着 封面" loading="lazy">
+            </div>
+          </a>
+          <div class="book-info">
+            <strong class="book-title">活着</strong>
+            <span class="book-author">余华</span>
+            <span class="book-publisher">北京十月文艺出版社</span>
+          </div>
+        </article>
+
+        <article class="book-card">
+          <a class="book-cover-link" href="no-review.html" aria-label="挪威的森林（暂无书评）">
+            <div class="book-cover">
+              <img src="assets/images/books/08_nuoweidesenlin.webp" alt="挪威的森林 封面" loading="lazy">
+            </div>
+          </a>
+          <div class="book-info">
+            <strong class="book-title">挪威的森林</strong>
+            <span class="book-author">〔日〕村上春树</span>
+            <span class="book-publisher">上海译文出版社</span>
+          </div>
+        </article>
+
+        <article class="book-card">
+          <a class="book-cover-link" href="no-review.html" aria-label="史蒂夫·乔布斯传（暂无书评）">
+            <div class="book-cover is-contain">
+              <img src="assets/images/books/11_stevejobs.webp" alt="史蒂夫·乔布斯传 封面" loading="lazy">
+            </div>
+          </a>
+          <div class="book-info">
+            <strong class="book-title">史蒂夫·乔布斯传</strong>
+            <span class="book-author">〔美〕沃尔特·艾萨克森</span>
+            <span class="book-publisher">中信出版社</span>
+          </div>
+        </article>
+
+        <article class="book-card">
+          <a class="book-cover-link" href="no-review.html" aria-label="富爸爸穷爸爸（暂无书评）">
+            <div class="book-cover">
+              <img src="assets/images/books/13_richdad.webp" alt="富爸爸穷爸爸 封面" loading="lazy">
+            </div>
+          </a>
+          <div class="book-info">
+            <strong class="book-title">富爸爸穷爸爸</strong>
+            <span class="book-author">〔美〕罗伯特·清崎</span>
+            <span class="book-publisher">四川人民出版社</span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wide">
+    <div class="footer-inner">
+      <span>© <span id="year"></span> GIN · 保持好奇，保持简单</span>
+      <span class="footer-links"><a href="index.html">首页</a><span class="footer-dot">·</span><a href="archives.html">归档</a><span class="footer-dot">·</span><a href="tags.html">标签</a><span class="footer-dot">·</span><a href="categories.html">分类</a><span class="footer-dot">·</span><a href="books.html">书架</a><span class="footer-dot">·</span><a href="websites.html">我们</a><span class="footer-dot">·</span><a href="about.html">关于</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/js/vendor/marked.min.js"></script>
+  <script src="assets/js/markdown.js"></script>
+  <script src="assets/js/posts.js"></script>
+  <script src="assets/js/site-posts.js"></script>
+  <script src="assets/js/vendor/highlight.common.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/content-render.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/enhance.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</body>
+</html>

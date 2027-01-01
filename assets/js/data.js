@@ -48,10 +48,12 @@
     /* 我的产品 */
     websites: [
       { name: 'Cash', url: 'https://cash.codegin.top', desc: '股票行情网站', tag: 'Finance' },
-      { name: 'Game', url: 'https://game.codegin.top', desc: '游戏网站', tag: 'Game' },
-      { name: 'Ginphotography', url: 'https://github.com/Ginphotography', desc: '代码仓库', tag: 'GitHub' },
-      { name: 'Codegin', url: 'http://www.codegin.top', desc: '博客原站', tag: 'Blog' },
-      { name: 'Bilibili', url: 'https://space.bilibili.com/1764717602', desc: '视频与日常', tag: 'Video' }
+      { name: 'Game', url: 'https://game.codegin.top', desc: '游戏网站', tag: 'Game' }
+    ],
+
+    /* 个人团队产品 */
+    teamWebsites: [
+      { name: 'Codegin', url: 'https://www.codegin.top', desc: '团队总站', tag: 'Team' }
     ],
 
     /* 对应 Butterfly 主题的公告卡片 */

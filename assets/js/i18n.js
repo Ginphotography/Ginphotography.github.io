@@ -15,7 +15,7 @@
   var DICT = {
     /* 导航 / 页脚 */
     '文章': 'Posts', '归档': 'Archive', '标签': 'Tags',
-    '分类': 'Categories', '关于': 'About', '友情链接': 'Links', '留言板': 'Guestbook',
+    '分类': 'Categories', '分类页': 'Categories', '标签页': 'Tags', '书架': 'Books', '播客': 'Podcasts', '关于': 'About', '友情链接': 'Links', '留言板': 'Guestbook',
     '网站收藏': 'Websites', '首页': 'Home', '友链': 'Links', '留言': 'Guestbook',
     '网站': 'Websites', '我的产品': 'My Products', '产品': 'Products', '关于我': 'About Me',
     '保持好奇，保持简单': 'Stay curious, stay simple',
@@ -54,6 +54,10 @@
     '代码托管平台': 'Code hosting platform', '该网站的照片来源者': 'Source of the photos on this site',
     '代码仓库': 'Code repository', '博客原站': 'Original blog', '视频与日常': 'Videos & daily life',
     '我做的一些产品。 一些工具、一些好玩的尝试。': 'A few things I built. Some tools, some fun experiments.',
+    '我们': 'Us', '个人团队产品': 'Team Products', '即将上线，敬请期待。': 'Coming soon.',
+    '团队总站': 'Team Portal',
+    '我与我的团队做的一些产品与项目。': 'Products and projects built by me and my team.',
+    '还没有个人产品。': 'No personal products yet.',
     '股票行情网站': 'Stock market quotes', '游戏网站': 'Games', '还没有产品。': 'No products yet.',
     '公告': 'Notice', '欢迎关注我的微信公众号': 'Follow my WeChat Official Account',
     '个人社交链接': 'Social Links', '在这些地方也能找到我。': 'You can find me here too.',
@@ -115,6 +119,12 @@
       'No ads, no tracking scripts, no complex plugins. Just plain HTML, CSS, and a little JavaScript, built to load fast on any device. The generous white space is intentional — room to breathe.',
 
     /* 其他 */
+    '视频': 'Videos', '前往 B 站 ↗': 'Watch on Bilibili ↗', '在 B 站打开观看': 'Open on Bilibili',
+    '平台': 'Platform',
+    '我发布在 B 站的视频，点击播放器可直接观看，也可以一键跳转至 B 站原页面。':
+      'Videos I published on Bilibili — watch right here or jump straight to Bilibili.',
+    '调整字号': 'Font size', '缩小字号': 'Decrease font size',
+    '放大字号': 'Increase font size', '重置': 'Reset',
     '配图': 'Illustration', '黑白人物摄影': 'Black & white portrait',
     'Gin 首页': 'Gin home', '切换主题': 'Toggle theme', '搜索': 'Search',
     /* 全部文章标签与分类（0ms 本地精准翻译） */
