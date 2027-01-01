@@ -1719,3 +1719,145 @@ body.toc-open .lang-toggle {
   grid-template-columns: minmax(0, 820px);
   justify-content: center;
 }
+
+/* === UNIFIED PINGFANG TYPOGRAPHY === */
+:root,
+[data-theme="dark"] {
+  --pingfang: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans GB", sans-serif;
+  --sans: var(--pingfang);
+  --serif: var(--pingfang);
+  --mono: var(--pingfang);
+}
+
+body,
+button,
+input,
+textarea,
+select,
+code,
+pre,
+kbd,
+samp,
+h1, h2, h3, h4, h5, h6,
+p, a, span, li, td, th, label, time, strong, em, blockquote {
+  font-family: var(--pingfang);
+}
+
+/* 保留左上角花体装饰名字 Gin 字体不变 */
+.brand,
+.brand span {
+  font-family: var(--script) !important;
+}
+
+/* === HERO SOCIAL PANEL === */
+.collage-hero {
+  gap: 16px;
+}
+.hero-photo .accent-blue {
+  display: none;
+}
+.hero-social-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 44px;
+  background: #121212;
+  border: 1px solid var(--line);
+  border-radius: var(--radius) !important;
+}
+.hero-social-profile {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 28px;
+}
+.hero-social-avatar {
+  width: 84px;
+  height: 84px;
+  flex: none;
+  object-fit: cover;
+  border-radius: var(--radius) !important;
+  border: 1px solid var(--line);
+  display: block;
+}
+.hero-social-intro {
+  margin: 0;
+  max-width: 460px;
+  font-size: 16px;
+  line-height: 1.85;
+  color: #e6e6e6;
+  letter-spacing: 0.01em;
+}
+.hero-social-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.hero-social-item {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  background: #262626;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50% !important;
+  color: #ffffff;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease);
+}
+.hero-social-item:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #080808;
+  transform: translateY(-2px);
+}
+.hero-social-icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+}
+.hero-social-icon img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  filter: grayscale(1) invert(1);
+  transition: filter 0.2s ease;
+}
+.hero-social-item:hover .hero-social-icon img {
+  filter: grayscale(1);
+}
+.hero-social-initial {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+}
+@media (max-width: 760px) {
+  .hero-social-panel {
+    padding: 28px 22px;
+  }
+  .hero-social-profile {
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  .hero-social-avatar {
+    width: 64px;
+    height: 64px;
+  }
+  .hero-social-intro {
+    font-size: 14.5px;
+    line-height: 1.75;
+  }
+  .hero-social-row {
+    gap: 10px;
+  }
+  .hero-social-item {
+    width: 44px;
+    height: 44px;
+  }
+  .hero-social-icon img {
+    width: 20px;
+    height: 20px;
+  }
+}

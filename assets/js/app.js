@@ -76,6 +76,28 @@
 
   /* ---------- 首页：最新文章推荐 ---------- */
 
+  /* ---------- 首页：个人社交平台账号 ---------- */
+  var heroSocialPanel = document.getElementById('hero-social-panel');
+  if (heroSocialPanel) {
+    var socials = (window.SITE_DATA && window.SITE_DATA.socials) || [];
+    heroSocialPanel.innerHTML =
+      '<div class="hero-social-profile">' +
+        '<img class="hero-social-avatar" src="assets/images/avatar.jpg" alt="Gin">' +
+        '<p class="hero-social-intro">' + '大家好，我是 Gin，一名自媒体小博主与博客作者。未来无人知晓，欢迎来我的社交平台逛逛，我想和你一起，探寻科技与人文交汇的伟大圣殿。' + '</p>' +
+      '</div>' +
+      '<div class="hero-social-row">' +
+        socials.map(function (s) {
+          var label = String(s.name || '');
+          var icon = s.image
+            ? '<img src="' + s.image + '" alt="" aria-hidden="true">'
+            : '<span class="hero-social-initial" aria-hidden="true">' + label.charAt(0) + '</span>';
+          return '<a class="hero-social-item" href="' + s.url + '" target="_blank" rel="noopener" aria-label="' + label + '" title="' + label + '">' +
+            '<span class="hero-social-icon">' + icon + '</span>' +
+          '</a>';
+        }).join('') +
+      '</div>';
+  }
+
   var featureCard = document.getElementById('feature-card');
   if (featureCard) {
     if (posts.length) {
@@ -108,30 +130,34 @@
     });
 
     var filtersEl = document.getElementById('filters');
-    ['全部'].concat(allTags).forEach(function (tag) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'filter-chip' + (tag === activeTag ? ' active' : '');
-      btn.textContent = tag;
-      btn.addEventListener('click', function () {
-        activeTag = tag;
-        Array.prototype.forEach.call(filtersEl.children, function (child) {
-          child.classList.toggle('active', child.textContent === tag);
+    if (filtersEl) {
+      ['全部'].concat(allTags).forEach(function (tag) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'filter-chip' + (tag === activeTag ? ' active' : '');
+        btn.textContent = tag;
+        btn.addEventListener('click', function () {
+          activeTag = tag;
+          Array.prototype.forEach.call(filtersEl.children, function (child) {
+            child.classList.toggle('active', child.textContent === tag);
+          });
+          render();
         });
-        render();
+        filtersEl.appendChild(btn);
       });
-      filtersEl.appendChild(btn);
-    });
+    }
 
     var searchInput = document.getElementById('search-input');
     var searchTimer;
-    searchInput.addEventListener('input', function () {
-      clearTimeout(searchTimer);
-      searchTimer = setTimeout(function () {
-        query = searchInput.value.trim().toLowerCase();
-        render();
-      }, 120);
-    });
+    if (searchInput) {
+      searchInput.addEventListener('input', function () {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(function () {
+          query = searchInput.value.trim().toLowerCase();
+          render();
+        }, 120);
+      });
+    }
 
     function render() {
       var visible = sorted.filter(function (post) {
@@ -141,7 +167,8 @@
         return tagMatch && (!query || haystack.indexOf(query) !== -1);
       });
 
-      document.getElementById('post-count').textContent = '共 ' + visible.length + ' 篇';
+      var countEl = document.getElementById('post-count');
+      if (countEl) countEl.textContent = '共 ' + visible.length + ' 篇';
       postList.innerHTML = '';
 
       if (!visible.length) {

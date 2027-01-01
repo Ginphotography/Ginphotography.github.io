@@ -21,6 +21,8 @@
     '保持好奇，保持简单': 'Stay curious, stay simple',
     'GIN · 保持好奇，保持简单': 'GIN · Stay curious, stay simple',
     '写下一点思考': 'A little thought, written down',
+    '未来无人知晓': 'The Future Is Unknown',
+    '大家好，我是 Gin，一名自媒体小博主与博客作者。未来无人知晓，欢迎来我的社交平台逛逛，我想和你一起，探寻科技与人文交汇的伟大圣殿。': "Hi, I'm Gin — a small content creator and blogger. The future is unknown. Feel free to drop by my social channels, and let's explore the great sanctuary where technology meets the humanities.",
     '创作者': 'Creator', 'Codegin\'s Blog': "Codegin's Blog",
 
     /* 首页 */
@@ -127,6 +129,12 @@
     '游戏': 'Games', 'MacOS开发': 'macOS Dev', '教程': 'Tutorial',
     '哲学': 'Philosophy', '复盘': 'Review', '杂七杂八': 'Misc',
     '电子产品': 'Gadgets', '计算机技术': 'Computer Science',
+    '播客': 'Podcast', '学习方法': 'Learning Methods', '博客': 'Blogging',
+    '数码体验': 'Tech Review', '效率工具': 'Productivity', 'C语言': 'C Language',
+    '编程': 'Programming', 'Mac': 'Mac',
+    '阅读与思考': 'Reading & Reflection', '生活与复盘': 'Life & Review',
+    '经济与理财': 'Economics & Finance', '编程与技术': 'Programming & Tech',
+    'AI 与学习': 'AI & Learning', '数码与效率': 'Tech & Productivity',
 
     /* 全部文章标题（0ms 本地精准翻译） */
     '鱼不存在': "Why Fish Don't Exist",

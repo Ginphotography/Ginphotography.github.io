@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gin · 写下一点思考</title>
+  <title>Gin · 未来无人知晓</title>
   <meta name="description" content="Gin 的个人博客。关于设计、代码、阅读与生活的一些记录。">
   <meta name="theme-color" content="#09090d">
-  <link rel="icon" href="assets/images/hero-building.webp">
+  <link rel="icon" type="image/jpeg" href="assets/images/favicon.jpg">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>document.documentElement.setAttribute('data-theme', 'dark');try{localStorage.setItem('theme','dark');}catch(e){}</script>
 </head>
@@ -38,30 +38,11 @@
         <img src="assets/images/hero-building.webp" alt="黑白建筑摄影">
         <span class="accent accent-blue"></span>
       </div>
-      <div class="hero-side">
-        <div class="binary binary-one">0101101<br>0011010<br>1101001<br>0100110</div>
-        <img class="side-photo" src="assets/images/harvest.webp" alt="黑白田野摄影">
-        <div class="binary binary-two">101001<br>010110<br>110010</div>
-        <span class="accent accent-pink"></span>
-      </div>
+      <div class="hero-side hero-social-panel" id="hero-social-panel" aria-label="个人社交平台账号"></div>
       <a class="feature-card" id="feature-card" href="#"></a>
     </section>
 
     <section class="archive narrow" id="posts">
-      <div class="archive-head">
-        <div>
-          <span class="eyebrow">The Archive</span>
-          <h2>文章归档</h2>
-        </div>
-        <span class="count" id="post-count"></span>
-      </div>
-      <div class="toolbar">
-        <div class="filters" id="filters"></div>
-        <div class="search-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input class="search-input" id="search-input" type="search" placeholder="搜索文章…" aria-label="搜索文章">
-        </div>
-      </div>
       <ul class="post-list" id="post-list"></ul>
     </section>
 

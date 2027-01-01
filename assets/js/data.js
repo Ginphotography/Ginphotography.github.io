@@ -9,7 +9,7 @@
     site: {
       title: "Codegin's Blog",
       author: 'Gin',
-      subtitle: '写下一点思考',
+      subtitle: '未来无人知晓',
       description: '创作者',
       email: '3888955404@qq.com'
     },

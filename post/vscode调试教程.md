@@ -1,8 +1,8 @@
 ---
 title: VScode调试教程
 date: 2026-02-04
-tags: [MacOS开发, 教程]
-categories: [计算机技术, 教程, MacOS开发]
+tags: [C语言, 编程, 教程, Mac]
+categories: [编程与技术]
 cover: image/photo/VScode/cover.webp
 ---
 

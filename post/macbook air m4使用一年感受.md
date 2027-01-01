@@ -1,8 +1,8 @@
 ---
 title: Macbook air m4使用一年感受
 date: 2026-08-30
-tags: [生活, mac, 电脑]
-categories: [电子产品, 电脑]
+tags: [Mac, 数码体验, 效率工具]
+categories: [数码与效率]
 cover: image/photo/macbook air m4/macbook air m4.webp
 ---
 

@@ -1,8 +1,8 @@
 ---
 title: 在AI时代我们真正该干什么
 date: 2026-11-29
-tags: [AI, 辅助学习, 方向]
-categories: [AI]
+tags: [AI, 学习方法, 自我提升, 播客]
+categories: [AI 与学习]
 cover: image/photo/AI时代该干什么.webp
 ---
 
