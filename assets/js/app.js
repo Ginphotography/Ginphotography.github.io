@@ -159,12 +159,19 @@
           return '<span class="post-tag">#' + tag + '</span>';
         }).join('');
 
+        var coverHtml = post.cover
+          ? '<span class="post-cover-thumb"><img src="' + imgSrc(post.cover) + '" alt="' + post.title + '" loading="lazy"></span>'
+          : '';
+
         li.innerHTML =
-          '<a class="post-link" href="' + postUrl(post) + '">' +
+          '<a class="post-link' + (post.cover ? ' has-cover' : '') + '" href="' + postUrl(post) + '">' +
             '<span class="post-meta">' + formatDate(post.date) + '</span>' +
-            '<span><span class="post-title">' + post.title + '</span>' +
-            '<span class="post-excerpt">' + post.excerpt + '</span></span>' +
-            '<span class="post-tags">' + tagsHtml + '</span>' +
+            '<span class="post-body-col">' +
+              '<span class="post-title">' + post.title + '</span>' +
+              '<span class="post-excerpt">' + post.excerpt + '</span>' +
+              '<span class="post-tags">' + tagsHtml + '</span>' +
+            '</span>' +
+            coverHtml +
           '</a>';
         postList.appendChild(li);
       });

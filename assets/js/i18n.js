@@ -115,6 +115,55 @@
     /* 其他 */
     '配图': 'Illustration', '黑白人物摄影': 'Black & white portrait',
     'Gin 首页': 'Gin home', '切换主题': 'Toggle theme', '搜索': 'Search',
+    /* 全部文章标签与分类（0ms 本地精准翻译） */
+    '读书笔记': 'Reading Notes', '书评': 'Book Review', '生命意义': 'Meaning of Life',
+    '心理学': 'Psychology', '秩序与混乱': 'Order & Chaos', '生物学': 'Biology',
+    '无人知晓': 'Unknown', '专注': 'Focus', '冥想': 'Meditation',
+    '自我提升': 'Self-Improvement', '辅助学习': 'Study Aid', '方向': 'Direction',
+    '群体': 'Crowds', '社会心理学': 'Social Psychology', '经济学': 'Economics',
+    '金钱': 'Money', '投资理财': 'Investing & Finance', '生活': 'Life',
+    '电脑': 'Computers', '生活复盘': 'Life Review', '计划': 'Plans',
+    '微信公众号': 'WeChat Official Account', '代码': 'Code', '练手程序': 'Practice Project',
+    '游戏': 'Games', 'MacOS开发': 'macOS Dev', '教程': 'Tutorial',
+    '哲学': 'Philosophy', '复盘': 'Review', '杂七杂八': 'Misc',
+    '电子产品': 'Gadgets', '计算机技术': 'Computer Science',
+
+    /* 全部文章标题（0ms 本地精准翻译） */
+    '鱼不存在': "Why Fish Don't Exist",
+    '身心合一的奇迹力量': 'The Inner Game of Tennis',
+    '在AI时代我们真正该干什么': 'What We Should Really Do in the AI Era',
+    '乌合之众': 'The Crowd',
+    '鱼、美元和经济的故事': 'How an Economy Grows and Why It Crashes',
+    'Macbook air m4使用一年感受': 'One Year with the MacBook Air M4',
+    '回顾这些天': 'Reflecting on These Days',
+    '新的计划': 'New Plans',
+    '读金钱心理学有感': 'Reflections on The Psychology of Money',
+    '扫雷游戏': 'Minesweeper in C',
+    'VScode调试教程': 'VS Code Debugging Guide',
+
+    /* 全部文章摘要（0ms 本地精准翻译） */
+    '大家好，我是 Gin。在听了由无人知晓的孟岩创作的《鱼不存在》这期播客之后，我也去买了一本。最近我阅读了这本书，读完之后我感觉有一种我无法用言语描述的东西存在我…':
+      "Hi, I'm Gin. After listening to Meng Yan's podcast episode on Why Fish Don't Exist, I bought the book and just finished reading it—leaving me with a feeling that's hard to put into words…",
+    '大家好，我是 Gin。 我最近阅读了《身心合一的奇迹力量》这本书，它的英文名是《The Inner Game of Tennis》是由美国运动心理学家提摩西·加…':
+      "Hi, I'm Gin. I recently finished The Inner Game of Tennis by sports psychologist Timothy Gallwey…",
+    'DeepSeek R1 发布那年，我开始使用 AI，当时的 AI 智商很低，几乎做不了什么事情，问它一点简单的问题它也不会做，所以我根本不用 AI 解决问题。 …':
+      "I started using AI the year DeepSeek R1 came out. Back then, AI struggled with simple questions and could barely get anything done, so I never relied on it to solve real problems…",
+    '大家好，我是Gin，《乌合之众》这本书其实我已经看完很久了，只是这篇书评一直耽搁到了现在。这是我看的第一本介绍心理学的书籍，由于这是我第一次进入心理学这个领域，…':
+      "Hi, I'm Gin. I finished reading The Crowd a long time ago, though this review took a while. It was my very first psychology book…",
+    '大家好，我是Gin，很高兴你可以点进并收看我的文章，我最近阅读了一本书《小岛经济学》，我认为这本书讲述的是一个简单的经济体从繁荣到衰败的过程。我对经济学的了解其…':
+      "Hi, I'm Gin. Thanks for stopping by! I recently read How an Economy Grows and Why It Crashes, which tells the story of a simple economy rising and falling…",
+    '大家好，我是Gin，我的MacBook电脑是去年暑假买的，今年暑假已经临近结束，这台电脑已经使用了一年了，今天我就来谈谈我这一年的使用感受。其实我还有很多功能都…':
+      "Hi, I'm Gin. I bought my MacBook Air M4 last summer, and after a full year of daily use, here are my honest thoughts and takeaways…",
+    '大家好，我是Gin。 临近开学，我的生活似乎逐渐变得浮躁，我也逐渐提不起精神。我原本想要一直做下去的事情似乎变得没有任何意义，我已经连续玩了好多天了。 我不知道…':
+      "Hi, I'm Gin. With school starting soon, I've felt restless and unfocused—struggling to stick to the habits I cared about…",
+    '大家好，我是Gin，欢迎大家来看我的博客文章。 已经好久没有更新博客了，这个项目算是已经荒废了好几个月了（虽然只有两篇文章），最近我正在重新筹备这个项目，在今后…':
+      "Hi, I'm Gin. It's been months since my last post, and I'm finally reviving this blog with a new plan for regular writing…",
+    '我是Gin，我最近看完了一本书《金钱心里学》，我不知道这本书对我今后的生活有什么影响，因为很多理念我其实早就已经知道了，并且一直都在使用了，比如说存钱——或许我…':
+      "I'm Gin. I recently finished The Psychology of Money. Many of its ideas—like saving consistently—were already familiar to me, yet it still sharpened how I think about freedom and time…",
+    '游戏介绍 大家好，我是Gin。今天我来给大家看一个好玩的C语言小游戏，主要是运用了 二维数组 、 循环 、 if else语句 等等来实现的，虽然这个游戏比较基…':
+      "Hi, I'm Gin. Today I'm walking through a fun Minesweeper game built in C using 2D arrays, loops, and conditional statements…",
+    '大家好，我是Gin。Vscode的调试问题想必困扰了很多人，其实原理很简单，今天我就来做一个C语言调试的详细教程。希望看了我的教程之后可以帮助到大家。 Clan…':
+      "Hi, I'm Gin. Debugging C in VS Code trips up a lot of beginners, so here is a clear, step-by-step guide covering both Clang and GCC…",
     '在这里写下一句你的个人简介 / slogan': 'Write your one-line intro / slogan here',
     '在这里写下你的自我介绍：你是谁、做什么、为什么写这个博客。':
       'Write your self-introduction here: who you are, what you do, and why you write this blog.',
@@ -159,12 +208,25 @@
   }
   var cache = loadCache();
   var pending = {}; // text -> callbacks
+  var failedKeys = {};
+  var queue = [];
+  var activeRequests = 0;
+  var MAX_CONCURRENT = 3;
+
+  function pumpQueue() {
+    while (activeRequests < MAX_CONCURRENT && queue.length) {
+      var task = queue.shift();
+      runOnlineRequest(task.key, task.finish);
+    }
+  }
 
   /* 词典翻译：整句 → 逐词兜底 */
   function dictTranslate(text) {
     var t = String(text || '').trim();
     if (!t) return '';
+    if (window.I18N_EN_CONTENT && window.I18N_EN_CONTENT[t]) return window.I18N_EN_CONTENT[t];
     if (DICT[t]) return DICT[t];
+    if (t.charAt(0) === '#' && DICT[t.slice(1).trim()]) return '#' + DICT[t.slice(1).trim()];
     /* 混合标点/数字的短语：尝试按标点拆段后逐段查词典 */
     var parts = t.split(/([，。！？；、：,.\n]+)/);
     var allKnown = parts.every(function (p) { return !isZh(p) || DICT[p.trim()] || !/[一-龥]/.test(p); });
@@ -186,38 +248,51 @@
     return null;
   }
 
-  /* 在线翻译（带缓存与去重） */
-  function onlineTranslate(text, cb) {
-    var key = String(text).trim();
-    if (cache[key]) return cb(cache[key]);
-    if (pending[key]) { pending[key].push(cb); return; }
-    pending[key] = [cb];
+  /* 在线翻译（并发限流队列 + 缓存与去重，避免一次性打爆接口） */
+  function runOnlineRequest(key, finish) {
+    activeRequests++;
     var url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(key.slice(0, 480)) +
       '&langpair=zh-CN|en-US';
-    var done = false;
-    function finish(value) {
-      if (done) return;
-      done = true;
-      var cbs = pending[key] || [];
-      delete pending[key];
-      if (value) { cache[key] = value; saveCache(cache); }
-      cbs.forEach(function (f) { f(value || null); });
+    var released = false;
+    function done(value) {
+      if (released) return;
+      released = true;
+      activeRequests = Math.max(0, activeRequests - 1);
+      finish(value);
+      pumpQueue();
     }
     try {
       fetch(url, { mode: 'cors' })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (j) {
           var v = j && j.responseData && j.responseData.translatedText;
-          if (v && !/MYMEMORY WARNING|INVALID/i.test(v)) finish(v);
-          else finish(null);
+          if (v && !/MYMEMORY WARNING|INVALID/i.test(v)) done(v);
+          else done(null);
         })
-        .catch(function () { finish(null); });
-    } catch (e) { finish(null); }
-    setTimeout(function () { finish(null); }, 8000); // 超时兜底
+        .catch(function () { done(null); });
+    } catch (e) { done(null); }
+    setTimeout(function () { done(null); }, 4500);
+  }
+
+  function onlineTranslate(text, cb) {
+    var key = String(text).trim();
+    if (!key || failedKeys[key]) return cb(null);
+    if (cache[key]) return cb(cache[key]);
+    if (pending[key]) { pending[key].push(cb); return; }
+    pending[key] = [cb];
+    function finish(value) {
+      var cbs = pending[key] || [];
+      delete pending[key];
+      if (value) { cache[key] = value; saveCache(cache); }
+      else failedKeys[key] = true;
+      cbs.forEach(function (f) { f(value || null); });
+    }
+    queue.push({ key: key, finish: finish });
+    pumpQueue();
   }
 
   /* ---------- DOM 文本处理 ---------- */
-  var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1 };
+  var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, CODE: 1, PRE: 1, KBD: 1, SAMP: 1 };
   var translatedNodes = []; // { node, original }
 
   function textNodes(root) {
@@ -354,7 +429,7 @@
       btn.setAttribute('aria-label', 'Switch to Chinese');
       btn.title = 'Switch to Chinese';
     } else {
-      btn.innerHTML = '<span class="lang-icon">EN</span><span class="lang-text">English</span>';
+      btn.innerHTML = '<span class="lang-icon">EN</span><span class="lang-text">EN</span>';
       btn.setAttribute('aria-label', 'Switch to English');
       btn.title = 'Switch to English';
     }
@@ -369,7 +444,9 @@
     btn.addEventListener('click', function () {
       switchTo(currentLang === 'zh' ? 'en' : 'zh');
     });
-    document.body.appendChild(btn);
+    var tools = document.querySelector('.header-tools');
+    if (tools) tools.insertBefore(btn, tools.firstChild);
+    else document.body.appendChild(btn);
     updateButton();
   }
 

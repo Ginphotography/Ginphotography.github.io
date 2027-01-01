@@ -304,6 +304,9 @@
     var sidebar = document.getElementById('article-sidebar');
     if (!heads.length) {
       if (sidebar) sidebar.remove();
+      var layout = body.closest('.article-layout');
+      if (layout) layout.classList.add('no-toc');
+      document.body.classList.add('no-toc-page');
       return;
     }
 

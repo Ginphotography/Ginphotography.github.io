@@ -1,41 +1,29 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Markdown 转换台 · Gin</title>
   <meta name="description" content="把 .md 文件直接变成网页：拖入、粘贴、实时预览、导出独立 HTML。">
-  <meta name="theme-color" content="#f3f2ee">
+  <meta name="theme-color" content="#09090d">
   <link rel="icon" href="assets/images/hero-building.webp">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/markdown.css">
-  <script>
-    (function () {
-      var saved = localStorage.getItem('theme');
-      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      document.documentElement.setAttribute('data-theme', theme);
-    })();
-  </script>
+  <script>document.documentElement.setAttribute('data-theme', 'dark');try{localStorage.setItem('theme','dark');}catch(e){}</script>
 </head>
 <body data-page="md">
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Gin 首页"><span>GIN</span></a>
+    <a class="brand" href="index.html" aria-label="Gin 首页"><span>Gin</span></a>
     <nav class="nav-bar">
       <a href="index.html">文章</a>
       <a href="archives.html">归档</a>
       <a href="tags.html">标签</a>
       <a href="categories.html">分类</a>
       <a href="about.html">关于</a>
-      <a href="links.html">友情链接</a>
-      <a href="guestbook.html">留言板</a>
       <a href="websites.html">我的产品</a>
     </nav>
     <div class="header-tools">
-      <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-      </button>
-    </div>
+      </div>
   </header>
 
   <main>
@@ -84,7 +72,7 @@
   <footer class="site-footer wide">
     <div class="footer-inner">
       <span>© <span id="year"></span> GIN · 保持好奇，保持简单</span>
-      <span class="footer-links"><a href="index.html">首页</a><span class="footer-dot">·</span><a href="archives.html">归档</a><span class="footer-dot">·</span><a href="tags.html">标签</a><span class="footer-dot">·</span><a href="categories.html">分类</a><span class="footer-dot">·</span><a href="links.html">友链</a><span class="footer-dot">·</span><a href="guestbook.html">留言</a><span class="footer-dot">·</span><a href="websites.html">产品</a><span class="footer-dot">·</span><a href="about.html">关于</a><span class="footer-dot">·</span><a href="md.html">Markdown</a></span>
+      <span class="footer-links"><a href="index.html">首页</a><span class="footer-dot">·</span><a href="archives.html">归档</a><span class="footer-dot">·</span><a href="tags.html">标签</a><span class="footer-dot">·</span><a href="categories.html">分类</a><span class="footer-dot">·</span><a href="websites.html">产品</a><span class="footer-dot">·</span><a href="about.html">关于</a><span class="footer-dot">·</span><a href="md.html">Markdown</a></span>
     </div>
   </footer>
 
@@ -144,7 +132,7 @@
         var res = render();
         var title = res.meta.title || fileName || '未命名';
         var css = cssCache || 'body{font-family:Georgia,"Songti SC",serif;line-height:2;max-width:720px;margin:56px auto;padding:0 24px;color:#1b1b19;background:#f3f2ee}';
-        return '<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="UTF-8">\n' +
+        return '<!DOCTYPE html>\n<html lang="zh-CN" data-theme="dark">\n<head>\n<meta charset="UTF-8">\n' +
           '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
           '<title>' + MD.escape(title) + '</title>\n<style>\n' + css + '\n</style>\n</head>\n' +
           '<body class="md-standalone">\n<article class="md-standalone-inner">\n' +
