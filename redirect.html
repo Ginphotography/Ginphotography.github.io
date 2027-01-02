@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>即将离开本站 · Gin</title>
+  <meta name="description" content="外部链接跳转确认">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#09090d">
+  <link rel="icon" type="image/jpeg" href="assets/images/favicon.jpg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.setAttribute('data-theme', 'dark');try{localStorage.setItem('theme','dark');}catch(e){}</script>
+</head>
+<body data-page="redirect">
+  <div id="progress-bar"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Gin 首页">
+      <span>Gin</span>
+    </a>
+    <nav class="nav-bar">
+      <a href="index.html">文章</a>
+      <a href="archives.html">归档</a>
+      <a href="categories.html">分类</a>
+      <a href="books.html">书架</a>
+      <a href="about.html">关于</a>
+      <a href="websites.html">我们</a>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-btn" id="search-jump" type="button" aria-label="搜索文章" title="搜索文章">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="redirect-main">
+    <section class="redirect-wrap narrow fade-in">
+      <div class="redirect-card" id="redirect-card">
+        <div class="redirect-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 5h5v5"/>
+            <path d="M10 14 19 5"/>
+            <path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"/>
+          </svg>
+        </div>
+
+        <span class="eyebrow">External Link / 外部链接</span>
+        <h1 id="redirect-title">即将离开本站</h1>
+        <p class="redirect-desc" id="redirect-desc">你正在前往外部网站，请确认目标地址是否安全。本站不对外部网页的内容负责。</p>
+
+        <div class="redirect-url-box" id="redirect-url-box" data-no-i18n>
+          <span class="redirect-host" id="redirect-host"></span>
+          <span class="redirect-full-url" id="redirect-full-url"></span>
+        </div>
+
+        <div class="redirect-countdown" id="redirect-countdown">
+          <p class="redirect-timer-text" id="redirect-timer-text">将在 <strong id="redirect-seconds">3</strong> 秒后自动跳转</p>
+          <div class="redirect-progress-track" aria-hidden="true">
+            <div class="redirect-progress-fill" id="redirect-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="redirect-actions" id="redirect-actions">
+          <button type="button" class="donate-btn redirect-btn-confirm" id="redirect-confirm">立即跳转</button>
+          <a href="index.html" class="share-btn redirect-btn-cancel" id="redirect-cancel" data-no-redirect>取消并返回首页</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="narrow footer-inner">
+      <span>© <span id="year"></span> GIN · 保持好奇，保持简单</span>
+      <span class="footer-links"><a href="index.html">首页</a><span class="footer-dot">·</span><a href="archives.html">归档</a><span class="footer-dot">·</span><a href="tags.html">标签</a><span class="footer-dot">·</span><a href="categories.html">分类</a><span class="footer-dot">·</span><a href="books.html">书架</a><span class="footer-dot">·</span><a href="websites.html">我们</a><span class="footer-dot">·</span><a href="about.html">关于</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/js/vendor/marked.min.js"></script>
+  <script src="assets/js/markdown.js"></script>
+  <script src="assets/js/posts.js"></script>
+  <script src="assets/js/site-posts.js"></script>
+  <script src="assets/js/vendor/highlight.common.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/content-render.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/enhance.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var TOTAL_SECONDS = 3;
+      var remaining = TOTAL_SECONDS;
+      var timerId = null;
+      var stopped = false;
+
+      var params = new URLSearchParams(window.location.search);
+      var rawTarget = (params.get('url') || '').trim();
+
+      var titleEl = document.getElementById('redirect-title');
+      var descEl = document.getElementById('redirect-desc');
+      var urlBox = document.getElementById('redirect-url-box');
+      var hostEl = document.getElementById('redirect-host');
+      var fullUrlEl = document.getElementById('redirect-full-url');
+      var countdownEl = document.getElementById('redirect-countdown');
+      var timerTextEl = document.getElementById('redirect-timer-text');
+      var secondsEl = document.getElementById('redirect-seconds');
+      var progressFill = document.getElementById('redirect-progress-fill');
+      var confirmBtn = document.getElementById('redirect-confirm');
+      var cancelBtn = document.getElementById('redirect-cancel');
+
+      function isEn() {
+        try { return localStorage.getItem('gin-i18n-lang') === 'en'; } catch (e) { return false; }
+      }
+
+      function parseSafeUrl(input) {
+        if (!input) return null;
+        try {
+          var parsed = new URL(input);
+          if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+          return parsed;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      var target = parseSafeUrl(rawTarget);
+
+      function showInvalid() {
+        stopped = true;
+        if (titleEl) titleEl.textContent = isEn() ? 'Invalid Link' : '链接无效';
+        if (descEl) {
+          descEl.textContent = isEn()
+            ? 'The target URL is missing or unsupported. Only http and https links are allowed.'
+            : '目标地址缺失或不受支持，仅支持安全的 http / https 外部链接。';
+        }
+        if (urlBox) urlBox.hidden = true;
+        if (countdownEl) countdownEl.hidden = true;
+        if (confirmBtn) confirmBtn.hidden = true;
+        if (cancelBtn) {
+          cancelBtn.textContent = isEn() ? 'Back to Home' : '返回首页';
+          cancelBtn.classList.remove('share-btn', 'redirect-btn-cancel');
+          cancelBtn.classList.add('donate-btn', 'redirect-btn-confirm');
+        }
+      }
+
+      function stopTimer() {
+        stopped = true;
+        if (timerId !== null) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      function goToTarget() {
+        if (!target) return;
+        stopTimer();
+        if (timerTextEl) {
+          timerTextEl.textContent = isEn() ? 'Redirecting…' : '正在跳转…';
+        }
+        window.location.replace(target.href);
+      }
+
+      function goHome(e) {
+        if (e) e.preventDefault();
+        stopTimer();
+        window.location.href = 'index.html';
+      }
+
+      if (!target) {
+        showInvalid();
+        return;
+      }
+
+      if (hostEl) hostEl.textContent = target.host;
+      if (fullUrlEl) fullUrlEl.textContent = target.href;
+
+      confirmBtn.addEventListener('click', goToTarget);
+      cancelBtn.addEventListener('click', goHome);
+
+      requestAnimationFrame(function () {
+        if (progressFill && !stopped) {
+          progressFill.classList.add('is-running');
+        }
+      });
+
+      timerId = setInterval(function () {
+        if (stopped) return;
+        remaining -= 1;
+        if (remaining > 0) {
+          if (secondsEl) secondsEl.textContent = String(remaining);
+        } else {
+          if (secondsEl) secondsEl.textContent = '0';
+          goToTarget();
+        }
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>

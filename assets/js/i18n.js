@@ -187,7 +187,19 @@
       'Write your self-introduction here: who you are, what you do, and why you write this blog.',
     '想写更多段落就继续写，不需要就删掉这一段。': 'Add more paragraphs as needed, or delete this one.',
     '在这里写这个站点的定位、内容方向，或任何你想让读者知道的事。':
-      'Write about this site: its purpose, focus, or anything you want readers to know.'
+      'Write about this site: its purpose, focus, or anything you want readers to know.',
+
+    /* 外部链接跳转确认页 */
+    'External Link / 外部链接': 'External Link',
+    '即将离开本站': 'Leaving This Site',
+    '即将离开本站 · Gin': 'Leaving This Site · Gin',
+    '你正在前往外部网站，请确认目标地址是否安全。本站不对外部网页的内容负责。':
+      'You are heading to an external website. Please confirm the destination address is safe. This site is not responsible for external content.',
+    '将在 ': 'Redirecting in ',
+    ' 秒后自动跳转': 's automatically',
+    '正在跳转…': 'Redirecting…',
+    '立即跳转': 'Continue Now',
+    '取消并返回首页': 'Cancel & Return Home'
   };
 
   /* 短词兜底（整句未命中时逐词替换，避免误伤长句里的常见词） */

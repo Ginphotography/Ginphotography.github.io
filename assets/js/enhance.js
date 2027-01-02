@@ -899,6 +899,93 @@
     }
   }
 
+  /* ---------- 外部链接拦截：统一进入跳转确认页 ---------- */
+  function getRedirectBase() {
+    var scripts = document.getElementsByTagName('script');
+    for (var i = 0; i < scripts.length; i++) {
+      var src = scripts[i].getAttribute('src') || '';
+      if (src.indexOf('assets/js/enhance.js') !== -1) {
+        return src.replace(/assets\/js\/enhance\.js(?:\?.*)?$/, '') + 'redirect.html';
+      }
+    }
+    return 'redirect.html';
+  }
+
+  function isExternalHttpUrl(rawHref, baseHref) {
+    var trimmed = String(rawHref || '').trim();
+    if (!trimmed || trimmed.charAt(0) === '#') return null;
+    if (/^(mailto:|tel:|javascript:|data:)/i.test(trimmed)) return null;
+    var parsed;
+    try {
+      parsed = new URL(trimmed, baseHref || window.location.href);
+    } catch (err) {
+      return null;
+    }
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+    if (parsed.origin === window.location.origin) return null;
+    if (/\/redirect\.html$/i.test(parsed.pathname) && parsed.searchParams.has('url')) return null;
+    return parsed.href;
+  }
+
+  function rewriteLink(link, redirectBase) {
+    if (!link || link.nodeType !== 1) return;
+    if (link.hasAttribute('data-no-redirect') || link.hasAttribute('download')) return;
+    if (link.hasAttribute('data-external-url')) return;
+    var extUrl = isExternalHttpUrl(link.getAttribute('href'), window.location.href);
+    if (!extUrl) return;
+    link.setAttribute('data-external-url', extUrl);
+    link.setAttribute('href', redirectBase + '?url=' + encodeURIComponent(extUrl));
+    link.removeAttribute('target');
+  }
+
+  function rewriteExternalLinks(root, redirectBase) {
+    if (!root || !root.querySelectorAll) return;
+    var links = root.querySelectorAll('a[href]');
+    for (var i = 0; i < links.length; i++) {
+      rewriteLink(links[i], redirectBase);
+    }
+  }
+
+  function initExternalRedirect() {
+    if (document.body.getAttribute('data-page') === 'redirect') return;
+    var redirectBase = getRedirectBase();
+
+    rewriteExternalLinks(document, redirectBase);
+
+    if (window.MutationObserver) {
+      var mo = new MutationObserver(function (mutations) {
+        for (var i = 0; i < mutations.length; i++) {
+          var added = mutations[i].addedNodes;
+          for (var j = 0; j < added.length; j++) {
+            var node = added[j];
+            if (node.nodeType !== 1) continue;
+            if (node.matches && node.matches('a[href]')) rewriteLink(node, redirectBase);
+            rewriteExternalLinks(node, redirectBase);
+          }
+        }
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+    }
+
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented) return;
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+      var el = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
+      var link = el && el.closest ? el.closest('a[href]') : null;
+      if (!link) return;
+      if (link.hasAttribute('data-no-redirect') || link.hasAttribute('download')) return;
+
+      var extUrl = link.getAttribute('data-external-url') || isExternalHttpUrl(link.getAttribute('href'), window.location.href);
+      if (!extUrl) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+      window.location.href = redirectBase + '?url=' + encodeURIComponent(extUrl);
+    }, true);
+  }
+  initExternalRedirect();
+
   /* 只有文章页需要等文章数据；关于页等非文章页立即渲染社交链接/二维码 */
   if (window.POSTS_READY || !document.getElementById('article-root')) boot();
   else {
