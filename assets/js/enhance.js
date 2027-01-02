@@ -855,12 +855,6 @@
         sub: 'NOTES',
         svg: '<rect x="20" y="34" width="80" height="54" rx="10" stroke-opacity="0.3"/>' +
              '<path d="M22 40 60 66 98 40" stroke-opacity="0.38" stroke-linejoin="round"/>'
-      },
-      videos: {
-        label: 'VIDEO',
-        sub: 'BILIBILI',
-        svg: '<rect x="18" y="28" width="84" height="64" rx="12" stroke-opacity="0.28"/>' +
-             '<polygon points="51,45 77,60 51,75" fill="currentColor" fill-opacity="0.72" stroke="none"/>'
       }
     };
     var cfg = configs[page] || configs.archives;
@@ -879,38 +873,6 @@
   }
   initPageHeadSide();
 
-  /* ---------- 自动在导航栏与页脚补充「视频」入口 ---------- */
-  function ensureVideosNav() {
-    var page = document.body.getAttribute('data-page') || '';
-    var nav = document.querySelector('.nav-bar');
-    if (nav && !nav.querySelector('a[href="videos.html"]')) {
-      var link = document.createElement('a');
-      link.href = 'videos.html';
-      link.textContent = '视频';
-      if (page === 'videos') link.className = 'active';
-      var aboutLink = nav.querySelector('a[href="about.html"]');
-      if (aboutLink) nav.insertBefore(link, aboutLink);
-      else nav.appendChild(link);
-    }
-    var footerLinks = document.querySelector('.footer-links');
-    if (footerLinks && !footerLinks.querySelector('a[href="videos.html"]')) {
-      var fLink = document.createElement('a');
-      fLink.href = 'videos.html';
-      fLink.textContent = '视频';
-      var dot = document.createElement('span');
-      dot.className = 'footer-dot';
-      dot.textContent = '·';
-      var fAbout = footerLinks.querySelector('a[href="about.html"]');
-      if (fAbout) {
-        footerLinks.insertBefore(fLink, fAbout);
-        footerLinks.insertBefore(dot, fAbout);
-      } else {
-        footerLinks.appendChild(dot);
-        footerLinks.appendChild(fLink);
-      }
-    }
-  }
-  ensureVideosNav();
 
   /* ---------- 启动 ---------- */
   /* posts-ready 事件与超时兜底都可能触发 boot，必须去重，
